@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map>
+<tilesize width="32" height="32"/>
+<mapsize width="30" height="20"/>
+<points>
+<obj id="0" x="9" y="19"/>
+<obj id="1" x="9" y="13"/>
+<obj id="2" x="17" y="13"/>
+<obj id="3" x="17" y="0"/>
+</points>
+</map>
