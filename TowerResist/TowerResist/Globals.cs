@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework.Content;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
+using System.IO;
+using System.Collections.Generic;
 
 namespace TowerResist
 {
@@ -20,13 +22,13 @@ namespace TowerResist
 		/// Makes sure certain actions don't happen when the window isn't active.
 		/// </summary>
 		public static bool IsActive { get; set; }
-		public static int TILE_SIZE { get; set; } = 32;
+		public static int TILE_SIZE { get; set; } = 48;
 		public static ContentManager Content { get; set; }
 		public static SpriteBatch SpriteBatch { get; set; }
 		public static GraphicsDevice GraphicsDevice { get; set; }
 		public static GraphicsDeviceManager GraphicsDeviceManager { get; set; }
 		public static GraphicsAdapter GraphicsAdapter { get; set; }
-		public static Rectangle WindowBounds { get; set; } = new(0, 0, 960, 640);
+		public static Rectangle WindowBounds { get; set; } = new(0, 0, 1440, 960);
 
 		/// <summary>
 		/// Keeps track of the GameTime
@@ -35,6 +37,23 @@ namespace TowerResist
 		public static void Update(GameTime gt)
 		{
 			TotalSecondsElapsed = (float)gt.ElapsedGameTime.TotalSeconds;
+		}
+
+		/// <summary>
+		/// The path is stored statically so that every enemy doesn't have to instantiate it.
+		/// </summary>
+		public static List<AStarNavigator.Tile> EnemyPath = null;
+
+		public static string GetFullPath(string fileName)
+		{
+			string path = Directory.GetCurrentDirectory();
+			var parent = Directory.GetParent(path).Parent.Parent;
+			path = Path.Join(parent.FullName, @"data");
+			if (Directory.Exists(path))
+			{
+				return path + @"\" + fileName;
+			}
+			return null;
 		}
 	}
 }
