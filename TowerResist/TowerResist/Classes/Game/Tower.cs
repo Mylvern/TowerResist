@@ -1,5 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
+using System;
+using System.Collections.Generic;
 using TowerResist.Classes.Game.Map;
+using TowerResist.Classes.Game.Map.Tiles;
 
 namespace TowerResist.Classes.Game
 {
@@ -14,18 +18,51 @@ namespace TowerResist.Classes.Game
 	{
 		protected int _range;
 		protected float _firerate;
+		protected float _timer;
 		protected Tile _tile;
+		protected int _damage;
 
-		public void SetPosition(Vector2 position)
+		/// <summary>
+		/// Sets the position of the tower to the exact tile
+		/// </summary>
+		/// <param name="position">The approximate position</param>
+		/// <returns>true if placed, false if not placed</returns>
+		public bool SetPosition(Vector2 position)
 		{
-			Point tilePosition = (position / Globals.TILE_SIZE).ToPoint();
+			Point tilePosition = new Point((int)MathF.Round(position.X / Globals.TILE_SIZE), (int)MathF.Round(position.Y / Globals.TILE_SIZE));
 			_tile = Globals.Map.Tiles[tilePosition.X, tilePosition.Y];
+			if (_tile is Sand)
+			{
+				return false;
+			}
 			Position = tilePosition.ToVector2() * Globals.TILE_SIZE;
+			Position = new Vector2(Position.X + Globals.TILE_SIZE / 2, Position.Y + Globals.TILE_SIZE / 2);	
+			return true;
 		}
+
+		public void Update(List<Projectile> projectiles, List<Enemy> enemies)
+		{
+			_timer += Globals.TotalSecondsElapsed;
+			if (_timer >= _firerate)
+			{
+				foreach (var enemy in enemies)
+				{
+					if (MathF.Abs(enemy.Position.X - Position.X) <= _range && MathF.Abs(enemy.Position.Y - Position.Y) <= _range)
+					{
+						Shoot(projectiles);
+						_timer = 0;
+					}
+				}
+
+			}
+		}
+
+		protected abstract void Shoot(List<Projectile> projectiles);
 
 		public void Draw()
 		{
-			Globals.SpriteBatch.Draw(_texture, Position, Color.White);
+			Globals.SpriteBatch.Draw(_texture, new Rectangle(Position.ToPoint(), Size), null, Color.White, 0, Size.ToVector2() / 2, SpriteEffects.None, 0);
+
 		}
 	}
 }

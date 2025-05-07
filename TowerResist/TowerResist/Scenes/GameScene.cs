@@ -1,7 +1,6 @@
 ﻿using TowerResist.Managers;
 using System.Xml;
 using System.IO;
-using System.Diagnostics;
 using AstarTile = AStarNavigator.Tile;
 using AStarNavigator;
 using AStarNavigator.Algorithms;
@@ -13,9 +12,8 @@ using GameTile = TowerResist.Classes.Game.Map.Tile;
 using TowerResist.Classes.Game.Map.Tiles;
 using TowerResist.Classes.Game;
 using Microsoft.Xna.Framework;
-using System;
-using Microsoft.Xna.Framework.Graphics;
 using TowerResist.Classes.Menu;
+using Microsoft.Xna.Framework.Graphics;
 
 
 namespace TowerResist.Scenes
@@ -39,6 +37,11 @@ namespace TowerResist.Scenes
 		private bool _paused = false;
 		private TowerMenu _towerMenu;
 		private List<Tower> _towers;
+		private List<Projectile> _projectiles;
+		private int _score;
+		private Base _base;
+
+		private SpriteFont _font;
         /// <summary>
         /// Calls the parent constructor
         /// </summary>
@@ -113,14 +116,25 @@ namespace TowerResist.Scenes
 				{
 
 					if (i == _path.Last().X && j == _path.Last().Y)
-						mapTiles[i, j] = new Base();
+					{
+						_base = new Base();
+						mapTiles[i, j] = _base;
+
+					}
 					else if (_path.Any(tile => tile.X == i && tile.Y == j))
 						mapTiles[i, j] = new Sand();
 					else
 						mapTiles[i, j] = new Grass();
 				}
 			}
-			_map = new TileMap(new Microsoft.Xna.Framework.Point(_mapWidth, _mapHeight), mapTiles);
+
+			var xmlBase = map.GetElementsByTagName("base")[0];
+			string baseHP = xmlBase.Attributes["hp"].Value;
+			if (int.TryParse(baseHP, out _))
+				_base.HP = int.Parse(baseHP);
+
+			_base.MaxHP = _base.HP;
+			_map = new TileMap(new Point(_mapWidth, _mapHeight), mapTiles);
 			Globals.Map = _map;
 			Globals.EnemyPath = _path;
 
@@ -128,6 +142,10 @@ namespace TowerResist.Scenes
 
 			_towerMenu = new TowerMenu();
 			_towers = new List<Tower>();
+			_projectiles = new List<Projectile>();
+			_score = 0;
+
+			_font = Globals.Content.Load<SpriteFont>("buttonFont");
 
 			ChooseTower();
 		}
@@ -139,11 +157,45 @@ namespace TowerResist.Scenes
         {
 			if (!_paused)
 			{
-				_currentWave.Update();
+				int enemiesBefore = _currentWave.Enemies.Count;
+				_currentWave.Update(_base);
+				int enemiesRemoved = enemiesBefore - _currentWave.Enemies.Count;
+				if (enemiesRemoved > 0)
+				{
+					_score += enemiesRemoved;
+					if (_score % 5 == 0)
+					{
+						ChooseTower();
+					}
+				}
 				if (!_currentWave.WaveActive)
 				{
 					_currentWave = new Wave(_currentWave.WaveNumber + 1, new Vector2(Globals.EnemyPath.First().X * Globals.TILE_SIZE, Globals.EnemyPath.First().Y * Globals.TILE_SIZE));
 				}
+
+				foreach (var tower in _towers)
+				{
+					if (tower is Sniper)
+					{
+						((Sniper)tower).Update(_projectiles, _currentWave.Enemies);
+						continue;
+					}
+					tower.Update(_projectiles, _currentWave.Enemies);
+				}
+				foreach (var projectile in _projectiles)
+				{
+					projectile.Update();
+
+					foreach (var enemy in _currentWave.Enemies)
+					{
+						if (enemy.CollidesWith(new Rectangle(projectile.Position.ToPoint(), projectile.Size)))
+						{
+							enemy.HP -= projectile.Damage;
+							projectile.Destroyed = true;
+						}
+					}
+				}
+				_projectiles.RemoveAll(projectile => projectile.Destroyed);
 			}
 			if (_paused)
 			{
@@ -161,15 +213,25 @@ namespace TowerResist.Scenes
 		public override void Draw()
 		{
 			_map.Draw();
-			if (!_paused)
-				_currentWave.Draw();
+			_currentWave.Draw();
 
 			if (_paused)
 			{
 				_towerMenu.Draw();
 			}
+			foreach (var tower in _towers)
+			{
+				if (tower is Sniper)
+				{
+					((Sniper)tower).Draw();
+					continue;
+				}
+				tower.Draw();
+			}
+			_projectiles.ForEach(_projectile => _projectile.Draw());
+			Globals.SpriteBatch.DrawString(_font, $"Points: {_score % 5}/5", new Vector2(20, 20), Color.White);
+			Globals.SpriteBatch.DrawString(_font, $"Base HP: {_base.HP}/{_base.MaxHP}", new Vector2(20, 50), Color.White);
 
-			_towers.ForEach(tower => tower.Draw());
 		}
 
 		private void ChooseTower()

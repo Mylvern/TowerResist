@@ -17,6 +17,8 @@ namespace TowerResist.Classes.Game.Map.Tiles
 	/// </summary>
 	public class Base : Tile
 	{
+		public int HP;
+		public int MaxHP;
 		public Base()
 		{
 			_size = new(Globals.TILE_SIZE, Globals.TILE_SIZE);

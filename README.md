@@ -88,7 +88,34 @@ Aujourd'hui je compte finir la partie de la documentation sur laquelle je travai
 - 10:31 : Fait que poser une tour permet au jeu de continuer.
 - 10:49 : J'ai réussi à poser une tour sur la bonne case.
 - 10:51 : Je vais maintenant ajouter des projectiles. Je commence par le fichier XML.
+- 11:02 : Après une révision du planning effectif, je vais maintenant créer la classe des projectiles
+- 11:19 : Fini de créer la classe des projectiles, modifié le fichier de la tesla (sulfateuse)
+- 11:23 : Les projectiles se tirent.
+- 11:40 : Je prends ma pause de midi.
+- 12:34 : Retour en classe. Temps de coder la détection d'ennemi
+- 12:42 : La tour tire seulement si elle détecte les ennemis. Je vais maintenant coder les dégâts sur les ennemis
+- 12:50 : J'ajoute une balise de dégâts au fichier XML de la tesla. Je code la feature que le projectile disparaisse quand-il touche un ennemi ou la bordure d'écran.
+- 12:57 : Les ennemis meurt lorsqu'ils perdent tous leurs HP, les balles disparaissent quand-elles touchent une bordure d'écran ou un ennemi. Je vais ajouter les points maintenant.
+- 13:07 : Les points sont affichés en haut à droite. Chaque ennemi tué donne 1 point. Les points sont basé sur le score (points = score % 5)
+- 13:11 : Après avoir modifié le planning effectif, j'ajoute la détection des 5 points pour ajouter de nouvelles tours.
+- 13:13 : Quelques bugs d'affichage lors de la deuxième tour. Au lieu d'ajouter une deuxième tour, cela déplace la première tour et ne tire plus.
+- 13:30 : Les bugs sont réglés, il est possible de poser plus de tours, qui font des dégâts.
+- 13:32 : Je vais rendre quelques choses plus agréable à utiliser vu que je suis en avance.
+- 13:34 : J'ai corrigé le fait que les tours se plaçaient toujours en haut à gauche en changeant la division en int avec un `Math.Round()`. Je vais maintenant m'assurer que l'on ne puisse pas poser une tour sur le chemin.
+- 13:41 : On ne peut pas poser de tour sur le chemin maintenant.
+- 13:48 : Je vais ajouter la tour de sniper. Je commence avec le fichier XML.
+- 13:49 : Je crée la classe maintenant.
+- 14:07 : Fini d'ajouter la classe du sniper
+- 14:16 : Petite pause. 
+- 14:28 : Retour en classe. Quelques bugs avec le sniper, la rotation ne marche pas correctement.
+- 15:08 : Le sniper marche. La rotation est lente mais il tire au bonne endroit et suit correctement.
+- 15:10 : Je vais ajouter 10% de vitesse et 1 HP en plus par vague.
+- 15:19 : Je vais ajouter l'affichages des PV de la base.
+- 15:37 : Ajouté un champ au fichier XML d'ennemis. Ajouté les PV de la base à la classe déjà créée.
+- 15:39 : La base prends des dégâts.
+- 15:45 : Je continue la documentation.
 
+Demain je compte ajouter le menu de Game Over, la barre des HP des ennemis, le gain d'HP pour la base, et peut-être la musique. Je compte ensuite travailler plus sur la documentation.
 # Jeudi 08 Mai 2025
 
 # Lundi 12 Mai 2025

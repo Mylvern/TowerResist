@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tower>
+    <range>10</range>
+    <firerate>1</firerate>
+    <amount>1</amount>
+    <damage>3</damage>
+</tower>

@@ -46,7 +46,7 @@ namespace TowerResist.Classes.Game.Map
 			{
 				for (int y = 0; y < _size.Y; y++)
 				{
-					_tiles[x, y].Draw(/*((int)Position.X * Globals.TILE_SIZE) - Globals.TILE_SIZE / 2 + */xPos, yPos);
+					_tiles[x, y].Draw(/*((int)Position.X * Globals.TILE_SIZE) - Globals.TILE_SIZE / 2 + */xPos + Globals.TILE_SIZE / 2, yPos + Globals.TILE_SIZE / 2);
 					yPos += _tiles[x, y].Size.Y;
 				}
 				xPos += _tiles[x, 0].Size.X;

@@ -2,4 +2,5 @@
 <enemy>
     <speed>3</speed>
     <hp>2</hp>
+    <damage>1</damage>
 </enemy>

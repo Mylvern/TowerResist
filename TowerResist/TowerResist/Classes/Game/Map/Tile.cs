@@ -24,7 +24,7 @@ namespace TowerResist.Classes.Game.Map
 
 		public void Draw(int x, int y)
 		{
-			Globals.SpriteBatch.Draw(_texture, new Rectangle(x, y, _texture.Width, _texture.Height), Color.White);
+			Globals.SpriteBatch.Draw(_texture, new Rectangle(x, y, _texture.Width, _texture.Height), null, Color.White, 0, Size.ToVector2() / 2, SpriteEffects.None, 0);
 		}
 	}
 }

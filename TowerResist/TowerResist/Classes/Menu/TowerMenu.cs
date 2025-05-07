@@ -1,7 +1,9 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using SharpDX.DXGI;
 using System.Collections.Generic;
+using System.Linq;
 using System.Xml.Linq;
 using TowerResist.Classes.Game;
 
@@ -28,10 +30,16 @@ namespace TowerResist.Classes.Menu
 			private MouseState _lastState;
 			private bool _dragging;
 
-			private Vector2 _initialPosition;
+			public Vector2 InitialPosition { get; }
 
 			public Tower Tower { get; private set; }
-			public Vector2 Position { get; private set; }
+			public Vector2 Position {
+				get => _rect.Location.ToVector2(); 
+				set 
+				{
+					_rect.Location = value.ToPoint();
+				}
+			}
 
 			public Texture2D Texture { get { return _texture; } }
 			public MenuElement(Label label, Tower tower, Vector2 position) 
@@ -42,7 +50,7 @@ namespace TowerResist.Classes.Menu
 				_dragging = false;
 				_rect = new Rectangle(position.ToPoint(), new Point((int)_label.MeasureString().X + _texture.Width, _texture.Height));
 				_rect.Location = new Point((int)(_rect.X + _label.MeasureString().X), _rect.Y);
-				_initialPosition = _rect.Location.ToVector2();
+				InitialPosition = _rect.Location.ToVector2();
 			}
 
 
@@ -72,8 +80,7 @@ namespace TowerResist.Classes.Menu
 						_dragging = false;
 						if (_rect.X <= menuPosition.X && _rect.Y >= menuPosition.Y)
 						{
-							_rect.Location = _initialPosition.ToPoint();
-							Position = _rect.Location.ToVector2();
+							_rect.Location = InitialPosition.ToPoint();
 							return false;
 						}
 
@@ -81,7 +88,6 @@ namespace TowerResist.Classes.Menu
 					}
 
 					_rect.Location = new Vector2(mouseState.Position.X - _texture.Width / 2, mouseState.Position.Y - _texture.Height / 2).ToPoint();
-					Position = _rect.Location.ToVector2();
 				}
 
 
@@ -119,7 +125,7 @@ namespace TowerResist.Classes.Menu
 			_elements = new List<MenuElement>();
 			_elements.Add(new MenuElement(new Label("Tesla Coil:"), new TeslaCoil(), new Vector2(startX, startY)));
 			startY += _elements[0].Texture.Height * 2;
-			_elements.Add(new MenuElement(new Label("Tesla 2:"), new TeslaCoil(), new Vector2(startX, startY)));
+			_elements.Add(new MenuElement(new Label("Sniper:"), new Sniper(), new Vector2(startX, startY)));
 
 		}
 
@@ -134,8 +140,21 @@ namespace TowerResist.Classes.Menu
 				bool result = element.Update(new Vector2(_rectangle.X + _rectangle.Width, _rectangle.Y));
 				if (result)
 				{
-					element.Tower.SetPosition(element.Position);
-					towers.Add(element.Tower);
+					if (element.Tower is TeslaCoil)
+					{
+						towers.Add(new TeslaCoil());
+					}
+					else if (element.Tower is Sniper)
+					{
+						towers.Add(new Sniper());
+					}
+					result = towers.Last().SetPosition(element.Position);
+					element.Position = element.InitialPosition;
+					if (!result)
+					{
+						towers.RemoveAt(towers.Count - 1);
+						return false;
+					}
 					return true;
 				}
 			}

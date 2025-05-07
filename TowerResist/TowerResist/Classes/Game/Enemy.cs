@@ -1,8 +1,10 @@
 ﻿using AStarNavigator;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System.Diagnostics;
 using System.IO;
 using System.Xml;
+using TowerResist.Classes.Game.Map.Tiles;
 
 namespace TowerResist.Classes.Game
 {
@@ -11,11 +13,13 @@ namespace TowerResist.Classes.Game
 		private const int ENEMY_SIZE = 48;
 		private float _speed;
 		private int _hp;
+		private int _damage;
 		private int _currentIndex = 0;
 
 		private const int FOLLOWING_MARGIN = 5; 
 
-		public int HP { get => _hp; private set => _hp = value; }
+		public int HP { get => _hp; set => _hp = value; }
+		public float Speed { get => _speed; set => _speed = value; }
 		public Enemy(Vector2 position)
 		{
 			Texture = Globals.Content.Load<Texture2D>("enemy_1");
@@ -31,17 +35,21 @@ namespace TowerResist.Classes.Game
 			var data = enemy.GetElementsByTagName("enemy")[0];
 			string speed = data.ChildNodes[0].InnerText;
 			string hp = data.ChildNodes[1].InnerText;
+			string damage = data.ChildNodes[2].InnerText;
 			if (int.TryParse(speed, out _))
 				_speed = int.Parse(speed);
 			if (int.TryParse(hp, out _))
 				_hp = int.Parse(hp);
+			if (int .TryParse(damage, out _))
+				_damage = int.Parse(damage);
 
 			_speed *= Globals.TILE_SIZE; // (If speed is 3, that would mean 3px a second, instead of 3 tiles. We would want it to be 3 * 32 or 96px a second)
 
 		}
 
-		public void Update()
+		public void Update(Base @base)
 		{
+			Debug.WriteLine(_speed);
 			if (Globals.EnemyPath == null) return;
 			Tile tile = Globals.EnemyPath[_currentIndex];
 			FollowPath(tile);
@@ -54,6 +62,7 @@ namespace TowerResist.Classes.Game
 				{
 					_currentIndex = Globals.EnemyPath.Count - 1;
 					HP = 0;
+					@base.HP -= _damage;
 				}
 			}
 		}

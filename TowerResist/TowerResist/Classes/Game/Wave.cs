@@ -6,6 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Xml;
+using TowerResist.Classes.Game.Map.Tiles;
 
 namespace TowerResist.Classes.Game
 {
@@ -20,6 +21,8 @@ namespace TowerResist.Classes.Game
 		private float _delay;
 		private float _secondsElapsed = 0;
 		private List<Enemy> _enemies;
+
+		public List<Enemy> Enemies { get => _enemies; private set => _enemies = value; }
 		private Vector2 _position;
 		private int _enemiesPerWave;
 
@@ -50,18 +53,23 @@ namespace TowerResist.Classes.Game
 			_enemiesPerWave = enemiesPerWave;
 		}
 
-		public void Update()
+		public void Update(Base @base)
 		{
 			_secondsElapsed += Globals.TotalSecondsElapsed;
 			if (_secondsElapsed >= _delay && _enemiesSpawned < _enemiesPerWave)
 			{
 				_enemies.Add(new Enemy(_position));
+				_enemies.Last().HP += WaveNumber;
+				for (int i = 0; i < WaveNumber; i++)
+				{
+					_enemies.Last().Speed *= 1.1f;
+				}
 				_enemiesSpawned++;
 				_secondsElapsed = 0;
 			}
 
-			_enemies.ForEach(enemy => enemy.Update());
-			_enemies.RemoveAll(enemy => enemy.HP == 0);
+			_enemies.ForEach(enemy => enemy.Update(@base));
+			_enemies.RemoveAll(enemy => enemy.HP <= 0);
 
 			if (_enemies.Count == 0)
 			{

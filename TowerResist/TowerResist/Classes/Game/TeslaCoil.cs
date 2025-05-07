@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using System.IO;
 using System;
 using System.Xml;
+using System.Collections.Generic;
 
 namespace TowerResist.Classes.Game
 {
@@ -15,6 +16,8 @@ namespace TowerResist.Classes.Game
 	/// </summary>
 	public class TeslaCoil : Tower
 	{
+		private int _numberOfProjectiles;
+		
 		public TeslaCoil()
 		{
 			Texture = Globals.Content.Load<Texture2D>("prototype_tower");
@@ -28,15 +31,32 @@ namespace TowerResist.Classes.Game
 			var data = tower.GetElementsByTagName("tower")[0];
 			string range = data.ChildNodes[0].InnerText;
 			string firerate = data.ChildNodes[1].InnerText;
+			string amount = data.ChildNodes[2].InnerText;
+			string damage = data.ChildNodes[3].InnerText;
 			if (int.TryParse(range, out _))
 				_range = int.Parse(range);
 			if (float.TryParse(firerate, out _))
 				_firerate = float.Parse(firerate);
+			if (int.TryParse(amount, out _))
+				_numberOfProjectiles = int.Parse(amount);
+			if (int.TryParse(damage, out _))
+				_damage = int.Parse(damage);
+
+			_range *= Globals.TILE_SIZE;
 		}
 
-		public void Update()
+		protected override void Shoot(List<Projectile> projectiles)
 		{
-
+			float angle = 0;
+			for (int i = 0; i < _numberOfProjectiles; i++)
+			{
+				projectiles.Add(new Projectile(MathHelper.ToRadians(angle), this.Position, _damage));
+				angle += 360 / _numberOfProjectiles;
+				if (angle > 360)
+				{
+					angle -= 360;
+				}
+			}
 		}
 
 
