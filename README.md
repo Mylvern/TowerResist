@@ -63,8 +63,31 @@ Ensuite je compte créer le repository sur Github, puis créer la base du projet
 - 15:19 : Le jeu est en pause
 - 15:20 : Petite Pause
 - 15:30 : Retour en classe
+- 15:34 : Je compte prendre une pause de 30 minutes au total, vu que je suis arrivé à midi à 12:10, et ai travaillé jusqu'à la fin de la pause (12:40), cela me donne 30 minutes de pause possible, je reprendrai donc à 15:50
+- 15:50 : Je reprends sur la documentation.
+- 16:08 : J'ai déplacé ma documentation de Google Docs à Word, pour avoir plus d'options
+
+Demain je compte travailler à fond sur l'ajout des tours, avec le drag and drop.  Je compte aussi avancer sur la documentation technique.
 
 # Mercredi 07 Mai 2025
+
+Aujourd'hui je compte finir la partie de la documentation sur laquelle je travaillais hier. Je travaillerais ensuite sur le code pour ajouter une tour dans le jeu. Si j'arrive à terminer assez rapidement j'alternerai avec la documentation et le code.
+
+- 8:05 : Après avoir ouvert la documentation, je continue d'écrire ce que j'avais laissé hier après-midi.
+- 8:50 : Lors de la révision de la documentation, j'ai décidé d'enlever la tâche S25 (Lecture des fichiers XML) du Backlog, comme je l'avais déjà enlevé de la planification effective.
+- 9:00 : J'ai fini de transférer le document à Word.
+- 9:03 : Je me remet au code, je vais essayer de créer un menu pour les tours.
+- 9:06 : Je crée une classe pour le menu des tours.
+- 9:32 : J'ai réussi à afficher le menu avec des placeholders pour les tours. Je travaille maintenant sur le drag and drop.
+- 9:41 : J'ai réussi à faire du drag and drop avec un élément du menu.
+- 9:44 : J'ai centré l'élément sur le curseur.
+- 9:46 : Je change de tâche pour faire le changement de tour (Pour ajouter la tour il faudra créer une tour (pas encore fait))
+- 9:54 : Le changement de tour est fait.
+- 9:55 : Je vais maintenant coder une tour pour pouvoir finir l'ajout de tour.
+- 10:16 : Je crée un fichier XML pour une tour.
+- 10:31 : Fait que poser une tour permet au jeu de continuer.
+- 10:49 : J'ai réussi à poser une tour sur la bonne case.
+- 10:51 : Je vais maintenant ajouter des projectiles. Je commence par le fichier XML.
 
 # Jeudi 08 Mai 2025
 

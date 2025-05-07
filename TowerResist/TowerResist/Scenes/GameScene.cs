@@ -15,6 +15,7 @@ using TowerResist.Classes.Game;
 using Microsoft.Xna.Framework;
 using System;
 using Microsoft.Xna.Framework.Graphics;
+using TowerResist.Classes.Menu;
 
 
 namespace TowerResist.Scenes
@@ -36,6 +37,8 @@ namespace TowerResist.Scenes
         private int _mapWidth;
 		private int _mapHeight;
 		private bool _paused = false;
+		private TowerMenu _towerMenu;
+		private List<Tower> _towers;
         /// <summary>
         /// Calls the parent constructor
         /// </summary>
@@ -118,10 +121,13 @@ namespace TowerResist.Scenes
 				}
 			}
 			_map = new TileMap(new Microsoft.Xna.Framework.Point(_mapWidth, _mapHeight), mapTiles);
-
+			Globals.Map = _map;
 			Globals.EnemyPath = _path;
 
 			_currentWave = new Wave(0, new Vector2(_path.First().X * Globals.TILE_SIZE, _path.First().Y * Globals.TILE_SIZE));
+
+			_towerMenu = new TowerMenu();
+			_towers = new List<Tower>();
 
 			ChooseTower();
 		}
@@ -131,10 +137,22 @@ namespace TowerResist.Scenes
 		/// </summary>
 		public override void Update()
         {
-			_currentWave.Update();
-			if (!_currentWave.WaveActive)
+			if (!_paused)
 			{
-				_currentWave = new Wave(_currentWave.WaveNumber + 1, new Vector2(Globals.EnemyPath.First().X * Globals.TILE_SIZE, Globals.EnemyPath.First().Y * Globals.TILE_SIZE));
+				_currentWave.Update();
+				if (!_currentWave.WaveActive)
+				{
+					_currentWave = new Wave(_currentWave.WaveNumber + 1, new Vector2(Globals.EnemyPath.First().X * Globals.TILE_SIZE, Globals.EnemyPath.First().Y * Globals.TILE_SIZE));
+				}
+			}
+			if (_paused)
+			{
+				bool result = _towerMenu.Update(_towers);
+
+				if (result)
+				{
+					_paused = false;
+				}
 			}
 		}
 		/// <summary>
@@ -143,7 +161,15 @@ namespace TowerResist.Scenes
 		public override void Draw()
 		{
 			_map.Draw();
-			_currentWave.Draw();
+			if (!_paused)
+				_currentWave.Draw();
+
+			if (_paused)
+			{
+				_towerMenu.Draw();
+			}
+
+			_towers.ForEach(tower => tower.Draw());
 		}
 
 		private void ChooseTower()

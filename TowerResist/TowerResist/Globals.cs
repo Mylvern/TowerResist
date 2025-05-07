@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework;
 using System.IO;
 using System.Collections.Generic;
+using TowerResist.Classes.Game.Map;
 
 namespace TowerResist
 {
@@ -23,6 +24,7 @@ namespace TowerResist
 		/// </summary>
 		public static bool IsActive { get; set; }
 		public static int TILE_SIZE { get; set; } = 48;
+		public static TileMap Map { get; set; } = null;
 		public static ContentManager Content { get; set; }
 		public static SpriteBatch SpriteBatch { get; set; }
 		public static GraphicsDevice GraphicsDevice { get; set; }
