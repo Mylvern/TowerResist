@@ -42,15 +42,6 @@ namespace TowerResist.Scenes
 		private Base _base;
 
 		private SpriteFont _font;
-        /// <summary>
-        /// Calls the parent constructor
-        /// </summary>
-        /// <param name="game">Game Manager</param>
-        public GameScene(GameManager game) : base(game) 
-        {
-
-        }
-
         protected override void LoadContent()
         {
 
@@ -60,8 +51,8 @@ namespace TowerResist.Scenes
         /// </summary>
         public override void Activate()
         {
-            // Game doesn't need to switch (just got activated)
-            _switching = false;
+			// Game doesn't need to switch (just got activated)
+			Switching = false;
             XmlDocument map = new XmlDocument();
             string path = Globals.GetFullPath("map.xml");
 			if (path == null)
@@ -155,8 +146,16 @@ namespace TowerResist.Scenes
 		/// </summary>
 		public override void Update()
         {
+			if (_base.HP <= 0)
+			{
+				Switching = true;
+				SwitchingScene = ScenesEnum.GameOverScene;
+				return;
+			}
 			if (!_paused)
 			{
+
+
 				int enemiesBefore = _currentWave.Enemies.Count;
 				_currentWave.Update(_base);
 				int enemiesRemoved = enemiesBefore - _currentWave.Enemies.Count;
@@ -171,6 +170,8 @@ namespace TowerResist.Scenes
 				if (!_currentWave.WaveActive)
 				{
 					_currentWave = new Wave(_currentWave.WaveNumber + 1, new Vector2(Globals.EnemyPath.First().X * Globals.TILE_SIZE, Globals.EnemyPath.First().Y * Globals.TILE_SIZE));
+					_base.MaxHP += 1;
+					_base.HP += 1;
 				}
 
 				foreach (var tower in _towers)

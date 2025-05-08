@@ -39,8 +39,8 @@ namespace TowerResist.Classes.Game
 				_firerate = float.Parse(firerate);
 			if (int.TryParse(amount, out _))
 				_numberOfProjectiles = int.Parse(amount);
-			if (int.TryParse(damage, out _))
-				_damage = int.Parse(damage);
+			if (float.TryParse(damage, out _))
+				_damage = float.Parse(damage);
 
 			_range *= Globals.TILE_SIZE;
 		}

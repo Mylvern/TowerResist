@@ -123,9 +123,9 @@ namespace TowerResist.Classes.Menu
 			int startY = _rectangle.Y + 20;
 
 			_elements = new List<MenuElement>();
-			_elements.Add(new MenuElement(new Label("Tesla Coil:"), new TeslaCoil(), new Vector2(startX, startY)));
+			_elements.Add(new MenuElement(new Label("Tesla Coil:", Globals.Content.Load<SpriteFont>("buttonFont")), new TeslaCoil(), new Vector2(startX, startY)));
 			startY += _elements[0].Texture.Height * 2;
-			_elements.Add(new MenuElement(new Label("Sniper:"), new Sniper(), new Vector2(startX, startY)));
+			_elements.Add(new MenuElement(new Label("Sniper:", Globals.Content.Load<SpriteFont>("buttonFont")), new Sniper(), new Vector2(startX, startY)));
 
 		}
 

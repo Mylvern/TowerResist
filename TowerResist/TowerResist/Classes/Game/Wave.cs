@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.IO;
 using System.Linq;
 using System.Text;
@@ -58,8 +59,10 @@ namespace TowerResist.Classes.Game
 			_secondsElapsed += Globals.TotalSecondsElapsed;
 			if (_secondsElapsed >= _delay && _enemiesSpawned < _enemiesPerWave)
 			{
+				Debug.WriteLine(WaveNumber);
 				_enemies.Add(new Enemy(_position));
 				_enemies.Last().HP += WaveNumber;
+				_enemies.Last().MaxHP += WaveNumber;
 				for (int i = 0; i < WaveNumber; i++)
 				{
 					_enemies.Last().Speed *= 1.1f;
@@ -71,7 +74,7 @@ namespace TowerResist.Classes.Game
 			_enemies.ForEach(enemy => enemy.Update(@base));
 			_enemies.RemoveAll(enemy => enemy.HP <= 0);
 
-			if (_enemies.Count == 0)
+			if (_enemies.Count == 0 && _enemiesSpawned >= _enemiesPerWave)
 			{
 				WaveActive = false;
 			}

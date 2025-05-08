@@ -16,11 +16,11 @@ namespace TowerResist.Classes.Game
 
 		public float Speed { get; private set; }
 
-		public int Damage { get; private set; }
+		public float Damage { get; private set; }
 
 		public bool Destroyed { get; set;}
 
-		public Projectile(float rotation, Vector2 position, int damage)
+		public Projectile(float rotation, Vector2 position, float damage)
 		{
 			Direction = new((float)Math.Cos(rotation), (float)Math.Sin(rotation));
 			Position = position;

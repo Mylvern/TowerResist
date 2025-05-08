@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Media;
 using TowerResist.Classes.Menu;
 using TowerResist.Managers;
 
@@ -18,23 +19,21 @@ namespace TowerResist.Scenes
     {
         private Button _playButton;
         private Button _quitButton;
+        private Song _song;
 
-        private SpriteFont _buttonMessage;
         private Texture2D _buttonTexture;
         private Point _size = new Point();
 
-        /// <summary>
-        /// Calls the parent constructor
-        /// </summary>
-        /// <param name="game">Game Manager</param>
-        public MenuScene(GameManager game) : base(game) { }
-
-        /// <summary>
-        /// Loads the textures, the positions and the sizes of the buttons.
-        /// </summary>
-        protected override void LoadContent()
+        public MenuScene() : base() 
         {
-            _buttonMessage = Globals.Content.Load<SpriteFont>("buttonFont");
+            _song = Globals.Content.Load<Song>("bgm");
+        }
+
+		/// <summary>
+		/// Loads the textures, the positions and the sizes of the buttons.
+		/// </summary>
+		protected override void LoadContent()
+        {
             _buttonTexture = Globals.Content.Load<Texture2D>("button");
 
             _size = new Point(_buttonTexture.Width * 3, _buttonTexture.Height * 2);
@@ -51,9 +50,8 @@ namespace TowerResist.Scenes
         /// </summary>
         public override void Activate()
         {
-            _switching = false;
-            ResetButtons();
-            // Equivalent to Initialize
+            Switching = false;
+            MediaPlayer.Play(_song);
         }
 
         /// <summary>
@@ -64,8 +62,9 @@ namespace TowerResist.Scenes
             bool buttonClicked = _playButton.Update();
             if (buttonClicked)
             {
-                _switching = true;
+				Switching = true;
                 SwitchingScene = ScenesEnum.GameScene;
+                MediaPlayer.Stop();
                 return;
             }
 
@@ -85,18 +84,6 @@ namespace TowerResist.Scenes
         {
             _playButton.Draw();
             _quitButton.Draw();
-        }
-
-        private void ResetButtons()
-        {
-            var position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, 100);
-            var rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
-            _playButton = new Button(_buttonTexture, position, rectangle, "Play");
-            position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, 200);
-            rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
-            position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, 300);
-            rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
-            _quitButton = new Button(_buttonTexture, position, rectangle, "Quit");
         }
 
     }

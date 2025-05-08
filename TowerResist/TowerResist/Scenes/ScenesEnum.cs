@@ -16,6 +16,7 @@ namespace TowerResist.Scenes
     public enum ScenesEnum
     {
         MenuScene,
-        GameScene
+        GameScene,
+        GameOverScene,
     }
 }

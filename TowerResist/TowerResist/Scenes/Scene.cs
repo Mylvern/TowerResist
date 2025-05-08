@@ -20,25 +20,22 @@ namespace TowerResist.Scenes
     /// </summary>
     public abstract class Scene
     {
-        protected readonly GameManager _game;
-        /// <summary>
-        /// Defines if the game needs to switch scenes
-        /// </summary>
-        protected bool _switching;
-        private bool quitting;
+		/// <summary>
+		/// Defines if the game needs to switch scenes
+		/// </summary>
+		private bool _switching;
+		private bool _quitting;
         protected ScenesEnum _switchingScene;
         public ScenesEnum SwitchingScene { get => _switchingScene; set => _switchingScene = value; }
-        public bool Quitting { get => quitting; protected set => quitting = value; }
+        public bool Quitting { get => _quitting; protected set => _quitting = value; }
+		public bool Switching { get => _switching; set => _switching = value; }
 
-        public bool SwitchedScreenState = false;
 
-        /// <summary>
-        /// Initializing the GameManager variable
-        /// </summary>
-        /// <param name="game"></param>
-        public Scene(GameManager game)
+		/// <summary>
+		/// Calls LoadContent
+		/// </summary>
+		public Scene()
         {
-            _game = game;
             LoadContent();
         }
 
@@ -49,6 +46,5 @@ namespace TowerResist.Scenes
 
         public abstract void Activate();
 
-        public bool SwitchingScenes() => _switching;
     }
 }

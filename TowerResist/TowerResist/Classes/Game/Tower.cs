@@ -20,7 +20,7 @@ namespace TowerResist.Classes.Game
 		protected float _firerate;
 		protected float _timer;
 		protected Tile _tile;
-		protected int _damage;
+		protected float _damage;
 
 		/// <summary>
 		/// Sets the position of the tower to the exact tile

@@ -117,6 +117,24 @@ Aujourd'hui je compte finir la partie de la documentation sur laquelle je travai
 
 Demain je compte ajouter le menu de Game Over, la barre des HP des ennemis, le gain d'HP pour la base, et peut-être la musique. Je compte ensuite travailler plus sur la documentation.
 # Jeudi 08 Mai 2025
+Aujourd'hui je vais ajouter quelques simples fonctionnalités dans le jeu, et je vais essayer de continuer la documentation.
+
+- 8:02 : Je me met à travailler.
+- 8:21 : Petits problèmes avec Word, réglés.
+- 9:28 : Retour au code, je vais coder le menu de game over.
+- 9:48 : Ajouté un menu de game over.
+- 9:51 : Retour à la documentation
+- 10:31 : Je continue l'analyse organique
+- 10:45 : Pause sur la documentation, retour au code. Ajout de la barre d'hp au dessus des ennemis
+- 10:57 : Les textures pour la barre d'hp sont faites.
+- 11:16 : Les bars d'hp sont ajoutées.
+- 11:24 : Je vais ajouter l'ajout de pv à la base.
+- 11:27 : PV ajoutés.
+- 11:29 : Recherche d'une musique à ajouter au jeu.
+- 11:38 : Musique trouvée
+- 11:40 : Pause de midi
+- 12:10 : Retour en classe
+- 12:13 : La musique se joue.
 
 # Lundi 12 Mai 2025
 

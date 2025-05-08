@@ -1,6 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using System.Diagnostics;
 using TowerResist.Managers;
 
 namespace TowerResist
@@ -9,7 +10,8 @@ namespace TowerResist
     {
         private GraphicsDeviceManager _graphics;
 		private GameManager _gameManager;
-
+		float _time = 0;
+		int calls = 0;
 
 		public Game1()
         {
@@ -17,12 +19,10 @@ namespace TowerResist
             Content.RootDirectory = "Content";
             IsMouseVisible = true;
 
-			LoadContent();
 		}
 
 		protected override void Initialize()
         {
-			// TODO: Add your initialization logic here
 			Globals.Content = Content;
 			Globals.GraphicsDevice = GraphicsDevice;
 			Globals.SpriteBatch = new SpriteBatch(GraphicsDevice);
@@ -40,12 +40,11 @@ namespace TowerResist
 			_graphics.PreferredBackBufferHeight = Globals.WindowBounds.Height;
 			_graphics.ApplyChanges();
 
-
-			// TODO: use this.Content to load your game content here
 		}
 
         protected override void Update(GameTime gameTime)
         {
+
 			Globals.Update(gameTime);
 			Globals.IsActive = IsActive;
 			_gameManager.Update();

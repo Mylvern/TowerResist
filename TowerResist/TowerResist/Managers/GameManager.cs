@@ -16,7 +16,7 @@
 
         public GameManager()
         {
-            _sceneManager = new(this);
+            _sceneManager = new();
         }
         /// <summary>
         /// Tracks the quitting state. <br></br>

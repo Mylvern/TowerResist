@@ -23,10 +23,10 @@ namespace TowerResist.Classes.Menu
         /// Initializes the label. Sets the text and the font
         /// </summary>
         /// <param name="text">Text to show on the label</param>
-        public Label(string text) 
+        public Label(string text, SpriteFont font) 
         {
             _text = text;
-            _font = Globals.Content.Load<SpriteFont>("buttonFont");
+            _font = font;
         }
 
         /// <summary>
