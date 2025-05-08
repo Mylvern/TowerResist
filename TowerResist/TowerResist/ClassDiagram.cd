@@ -54,7 +54,7 @@
   <Class Name="TowerResist.Classes.Game.Enemy" Collapsed="true">
     <Position X="8.75" Y="9.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAABAIAAAAgAAEAAAAAABQAAAAABABAAACAAEAAA=</HashCode>
+      <HashCode>AAQAAABAIAAAAoAAEAAAEAABQAAAAABABAAACAAEAAA=</HashCode>
       <FileName>Classes\Game\Enemy.cs</FileName>
     </TypeIdentifier>
   </Class>
@@ -128,13 +128,6 @@
       <FileName>Managers\GameManager.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="TowerResist.Managers.InputManager" Collapsed="true">
-    <Position X="19.75" Y="6" Width="1.5" />
-    <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
-      <FileName>Managers\InputManager.cs</FileName>
-    </TypeIdentifier>
-  </Class>
   <Class Name="TowerResist.Managers.SceneManager">
     <Position X="21.75" Y="11" Width="1.5" />
     <TypeIdentifier>
@@ -159,7 +152,7 @@
   <Class Name="TowerResist.Scenes.MenuScene">
     <Position X="14" Y="3.75" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAgBAAAAAAAABAAAAACAAAAAAAAIAAgQ=</HashCode>
+      <HashCode>AAQAAAAAAAAAAgBAAAIAAAABAAAAACAAAAAAAAIAAgQ=</HashCode>
       <FileName>Scenes\MenuScene.cs</FileName>
     </TypeIdentifier>
   </Class>

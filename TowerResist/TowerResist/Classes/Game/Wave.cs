@@ -47,6 +47,8 @@ namespace TowerResist.Classes.Game
 
 			_enemies = new List<Enemy>();
 			_enemies.Add(new Enemy(position));
+			_enemies.Last().HP += WaveNumber;
+			_enemies.Last().MaxHP += WaveNumber;
 			_enemiesSpawned++;
 			WaveNumber = waveNumber;
 			_delay = (float)SPAWNING_TIME / (float)enemiesPerWave;
@@ -72,7 +74,7 @@ namespace TowerResist.Classes.Game
 			}
 
 			_enemies.ForEach(enemy => enemy.Update(@base));
-			_enemies.RemoveAll(enemy => enemy.HP <= 0);
+			_enemies.RemoveAll(enemy => enemy.Destroyed);
 
 			if (_enemies.Count == 0 && _enemiesSpawned >= _enemiesPerWave)
 			{

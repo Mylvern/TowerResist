@@ -1,4 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
@@ -20,9 +21,16 @@ namespace TowerResist.Classes.Game
 		private int _numberOfProjectiles;
 		private float _rotation;
 		private Enemy _enemyToAim;
+		private const int NUMBER_OF_TEXTURES = 3;
+		private Texture2D _sniperTop;
+		private Point TOP_CENTERING_POINT = new Point(13, 54);
+
+		private SoundEffect _shootingSound;
+
 		public Sniper()
 		{
-			Texture = Globals.Content.Load<Texture2D>("prototype_tower");
+			Texture = Globals.Content.Load<Texture2D>("towers/sniper/sniper");
+			_animatedSprite = null;
 			Size = new Point(Globals.TILE_SIZE);
 
 			var tower = new XmlDocument();
@@ -47,10 +55,22 @@ namespace TowerResist.Classes.Game
 
 			_range *= Globals.TILE_SIZE;
 			_enemyToAim = null;
+
+			_sniperTop = Globals.Content.Load<Texture2D>("towers/sniper/top/sniperTop");
+			List<Texture2D> textures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES; i++)
+			{
+				textures.Add(Globals.Content.Load<Texture2D>($"towers/sniper/base/base{i}"));
+			}
+			_animatedSprite = new AnimatedSprite(textures, 0.5f);
+
+			_shootingSound = Globals.Content.Load<SoundEffect>("sniper_sound");
 		}
 
 		public new void Update(List<Projectile> projectiles, List<Enemy> enemies)
 		{
+			_animatedSprite.Start();
+			_animatedSprite.Update();
 			_timer += Globals.TotalSecondsElapsed;
 			if (_enemyToAim == null)
 			{
@@ -92,9 +112,10 @@ namespace TowerResist.Classes.Game
 
 		}
 
-		public void Draw()
+		public new void Draw()
 		{
-			Globals.SpriteBatch.Draw(_texture, new Rectangle(Position.ToPoint(), Size), null, Color.White, MathHelper.ToRadians(_rotation), Size.ToVector2() / 2, SpriteEffects.None, 0);
+			_animatedSprite.Draw(Position, Vector2.One, SpriteEffects.None, 0, Size.ToVector2() / 2);
+			Globals.SpriteBatch.Draw(_sniperTop, new Rectangle(Position.ToPoint(), new Point(_sniperTop.Width, _sniperTop.Height)), null, Color.White, MathHelper.ToRadians(_rotation), TOP_CENTERING_POINT.ToVector2(), SpriteEffects.None, 0);
 		}
 
 		protected override void Shoot(List<Projectile> projectiles)
@@ -103,6 +124,8 @@ namespace TowerResist.Classes.Game
 			{
 				projectiles.Add(new Projectile(MathHelper.ToRadians(_rotation - 90), this.Position, _damage));
 			}
+
+			_shootingSound.Play();
 		}
 
 

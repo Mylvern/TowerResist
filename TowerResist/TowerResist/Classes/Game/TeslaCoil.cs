@@ -17,10 +17,11 @@ namespace TowerResist.Classes.Game
 	public class TeslaCoil : Tower
 	{
 		private int _numberOfProjectiles;
+		private const int NUMBER_OF_TEXTURES = 5;
 		
 		public TeslaCoil()
 		{
-			Texture = Globals.Content.Load<Texture2D>("prototype_tower");
+			Texture = Globals.Content.Load<Texture2D>("towers/tesla/tesla");
 			Size = new Point(Globals.TILE_SIZE);
 			var tower = new XmlDocument();
 			string path = Globals.GetFullPath("teslaCoil.xml");
@@ -43,6 +44,12 @@ namespace TowerResist.Classes.Game
 				_damage = float.Parse(damage);
 
 			_range *= Globals.TILE_SIZE;
+			List<Texture2D> textures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES; i++)
+			{
+				textures.Add(Globals.Content.Load<Texture2D>($"towers/tesla/tesla{i}"));
+			}
+			_animatedSprite = new AnimatedSprite(textures, 0.1f);
 		}
 
 		protected override void Shoot(List<Projectile> projectiles)

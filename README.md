@@ -135,6 +135,33 @@ Aujourd'hui je vais ajouter quelques simples fonctionnalités dans le jeu, et je
 - 11:40 : Pause de midi
 - 12:10 : Retour en classe
 - 12:13 : La musique se joue.
+- 12:16 : Je vais maintenant coder la fin de partie avec la touche ESC
+- 12:22 : Le retour au menu marche bien.
+- 12:23 : Je vais ajouter les sprites animés.
+- 13:12 : Les sprites sont trop grands.
+- 13:22 : Animation de déplacement terminée
+- 13:38 : Animation de mort terminée
+- 13:42 : Création des sprites des tours
+- 14:16 : Petite pause.
+- 14:31 : Retour en classe
+- 14:33 : Je crée une texture pour la tour sniper
+- 14:36 : Sniper top créé
+- 14:41 : Créé 3 textures pour la base du sniper
+- 15:06 : Animation du sniper terminée.
+- 15:08 : Je vais prendre une pause de 15 minutes jusqu'à 15:23 pour passer le temps pris à midi.
+- 15:23 : Je vais faire que l'on ne puisse pas poser deux tours au même endroit.
+- 15:27 : Terminé. Je vais maintenant ajouter le son de mort.
+- 15:35 : Créé un son de mort pour les ennemis sur https://sfxr.me/
+- 15:36 : Je vais ajouter ce son dans le jeu.
+- 15:40 : Le son est ajouté et marche.
+- 15:42 : Je vais créer plus de sons et les ajouter
+- 15:52 : Créé un son de sniper et un son de level up
+- 15:56 : Les tests sont mis à jour
+- 16:00 : Les deux sons sont ajoutés.
+
+Aujourd'hui j'ai un peu avancé sur la documentation technique, et j'ai mis le jeu plus au propre. Le jeu est presque terminé.
+
+Lundi prochain je compte finir le jeu en ajoutant le score, le temps de jeu et un bouton pour revenir au menu dans la scène de Game Over, ainsi que d'ajouter les meilleurs scores. J'avancerais ensuite sur la documentation.
 
 # Lundi 12 Mai 2025
 

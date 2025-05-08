@@ -14,6 +14,8 @@ using TowerResist.Classes.Game;
 using Microsoft.Xna.Framework;
 using TowerResist.Classes.Menu;
 using Microsoft.Xna.Framework.Graphics;
+using Microsoft.Xna.Framework.Input;
+using Microsoft.Xna.Framework.Audio;
 
 
 namespace TowerResist.Scenes
@@ -42,6 +44,7 @@ namespace TowerResist.Scenes
 		private Base _base;
 
 		private SpriteFont _font;
+		private SoundEffect _levelUpSound;
         protected override void LoadContent()
         {
 
@@ -53,7 +56,7 @@ namespace TowerResist.Scenes
         {
 			// Game doesn't need to switch (just got activated)
 			Switching = false;
-            XmlDocument map = new XmlDocument();
+			XmlDocument map = new XmlDocument();
             string path = Globals.GetFullPath("map.xml");
 			if (path == null)
 				throw new FileNotFoundException();
@@ -137,7 +140,7 @@ namespace TowerResist.Scenes
 			_score = 0;
 
 			_font = Globals.Content.Load<SpriteFont>("buttonFont");
-
+			_levelUpSound = Globals.Content.Load<SoundEffect>("level_up");
 			ChooseTower();
 		}
 
@@ -152,6 +155,12 @@ namespace TowerResist.Scenes
 				SwitchingScene = ScenesEnum.GameOverScene;
 				return;
 			}
+			if (Keyboard.GetState().IsKeyDown(Keys.Escape))
+			{
+				Switching = true;
+				SwitchingScene = ScenesEnum.MenuScene;
+				return;
+			}
 			if (!_paused)
 			{
 
@@ -164,6 +173,7 @@ namespace TowerResist.Scenes
 					_score += enemiesRemoved;
 					if (_score % 5 == 0)
 					{
+						_levelUpSound.Play();
 						ChooseTower();
 					}
 				}

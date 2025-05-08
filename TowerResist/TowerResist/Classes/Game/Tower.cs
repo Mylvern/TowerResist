@@ -21,6 +21,8 @@ namespace TowerResist.Classes.Game
 		protected float _timer;
 		protected Tile _tile;
 		protected float _damage;
+		protected AnimatedSprite _animatedSprite;
+
 
 		/// <summary>
 		/// Sets the position of the tower to the exact tile
@@ -31,9 +33,16 @@ namespace TowerResist.Classes.Game
 		{
 			Point tilePosition = new Point((int)MathF.Round(position.X / Globals.TILE_SIZE), (int)MathF.Round(position.Y / Globals.TILE_SIZE));
 			_tile = Globals.Map.Tiles[tilePosition.X, tilePosition.Y];
-			if (_tile is Sand)
+			if (_tile is not Grass)
 			{
 				return false;
+			} else
+			{
+				if (((Grass)_tile).Used)
+				{
+					return false;
+				}
+				((Grass)_tile).Used = true;
 			}
 			Position = tilePosition.ToVector2() * Globals.TILE_SIZE;
 			Position = new Vector2(Position.X + Globals.TILE_SIZE / 2, Position.Y + Globals.TILE_SIZE / 2);	
@@ -42,6 +51,11 @@ namespace TowerResist.Classes.Game
 
 		public void Update(List<Projectile> projectiles, List<Enemy> enemies)
 		{
+			if (_animatedSprite != null)
+			{
+				_animatedSprite.Start();
+				_animatedSprite.Update();
+			}
 			_timer += Globals.TotalSecondsElapsed;
 			if (_timer >= _firerate)
 			{
@@ -61,7 +75,15 @@ namespace TowerResist.Classes.Game
 
 		public void Draw()
 		{
-			Globals.SpriteBatch.Draw(_texture, new Rectangle(Position.ToPoint(), Size), null, Color.White, 0, Size.ToVector2() / 2, SpriteEffects.None, 0);
+
+
+			if (_animatedSprite != null)
+			{
+				_animatedSprite.Draw(Position, Vector2.One, SpriteEffects.None, 0, Size.ToVector2() / 2);
+			} else
+			{
+				Globals.SpriteBatch.Draw(_texture, new Rectangle(Position.ToPoint(), Size), null, Color.White, 0, Size.ToVector2() / 2, SpriteEffects.None, 0);
+			}
 
 		}
 	}

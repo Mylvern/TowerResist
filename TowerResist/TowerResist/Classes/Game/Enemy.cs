@@ -1,9 +1,12 @@
 ﻿using AStarNavigator;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.IO;
+using System.Linq;
 using System.Xml;
 using TowerResist.Classes.Game.Map.Tiles;
 
@@ -11,13 +14,25 @@ namespace TowerResist.Classes.Game
 {
 	public class Enemy : Sprite
 	{
+		
 		private Texture2D _hpBarTexture;
+		private SoundEffect _deathSoundEffect;
 		private const int ENEMY_SIZE = 48;
 		private float _speed;
 		private float _hp;
 		private float _maxHP;
 		private int _damage;
 		private int _currentIndex = 0;
+		private AnimatedSprite _runningSprite;
+		private const int NUMBER_OF_TEXTURES_RUNNING = 25;
+		private AnimatedSprite _dyingSprite;
+		private const int NUMBER_OF_TEXTURES_DYING = 13;
+
+		private bool _running;
+
+		private bool _soundPlayed;
+
+		public bool Destroyed;
 
 		private const int FOLLOWING_MARGIN = 5; 
 
@@ -50,11 +65,52 @@ namespace TowerResist.Classes.Game
 			_maxHP = _hp;
 			_speed *= Globals.TILE_SIZE; // (If speed is 3, that would mean 3px a second, instead of 3 tiles. We would want it to be 3 * 32 or 96px a second)
 			_hpBarTexture = Globals.Content.Load<Texture2D>("hp_bars/full_bar");
+
+			List<Texture2D> runningTextures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES_RUNNING; i++)
+			{
+				runningTextures.Add(Globals.Content.Load<Texture2D>($"enemy/Run/Version1_Run_{i}"));
+			}
+			_runningSprite = new AnimatedSprite(runningTextures, 0.1f);
+			List<Texture2D> dyingTextures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES_DYING; i++)
+			{
+				dyingTextures.Add(Globals.Content.Load<Texture2D>($"enemy/Death/Version1_Death1_{i}"));
+			}
+			_dyingSprite = new AnimatedSprite(dyingTextures, 0.1f);
+			_running = true;
+			Destroyed = false;
+			_deathSoundEffect = Globals.Content.Load<SoundEffect>("death_sound");
+			_soundPlayed = false;
 		}
 
 		public void Update(Base @base)
 		{
 			if (Globals.EnemyPath == null) return;
+			if (HP <= 0)
+			{
+				if (!_soundPlayed)
+				{
+					_soundPlayed = true;
+					_deathSoundEffect.Play();
+				}
+				if (!_dyingSprite.PlayedOnce)
+				{
+					_running = false;
+					_runningSprite.Stop();
+					_dyingSprite.Start();
+					_dyingSprite.Update();
+				}
+				else
+				{
+					Destroyed = true;
+				}
+
+				return;
+			}
+			if (!_runningSprite.Active && _running)
+				_runningSprite.Start();
+			_runningSprite.Update();
 			Tile tile = Globals.EnemyPath[_currentIndex];
 			FollowPath(tile);
 			int x = tile.X * Globals.TILE_SIZE;
@@ -86,8 +142,22 @@ namespace TowerResist.Classes.Game
 
 		public void Draw()
 		{
-			Globals.SpriteBatch.Draw(_hpBarTexture, new Vector2(Position.X, Position.Y - _hpBarTexture.Height), Color.White);
-			Globals.SpriteBatch.Draw(Texture, new Rectangle(Position.ToPoint(), Size), Color.White);
+			//Globals.SpriteBatch.Draw(Texture, new Rectangle(Position.ToPoint(), Size), Color.White);
+			if (_running)
+			{
+				float scaleX = (float)Globals.TILE_SIZE / _runningSprite.SourceRectangles[_runningSprite.Frame].Width;
+				Globals.SpriteBatch.Draw(_hpBarTexture, new Vector2(Position.X, Position.Y - _hpBarTexture.Height), Color.White);
+
+
+				_runningSprite.Draw(Position, new Vector2(scaleX, scaleX), SpriteEffects.None, 0, Vector2.Zero);
+			}
+			else
+			{
+				float scaleX = (float)Globals.TILE_SIZE / _dyingSprite.SourceRectangles[_dyingSprite.Frame].Width;
+
+				_dyingSprite.Draw(Position, new Vector2(scaleX, scaleX), SpriteEffects.None, 0, Vector2.Zero);
+			}
+
 		}
 
 		private void FollowPath(Tile tile)
