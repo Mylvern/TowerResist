@@ -180,6 +180,23 @@ Aujourd'hui, comme tâche sur le jeu, il ne me manque que d'afficher le score de
 - 10:35 : j'ai créé le fichier
 - 10:45 : Fini d'ajouter le meilleur score
 - 10:48 : Retour à la documentation
+- 11:38 : Pause de midi
+- 12:38 : Retour au PC
+- 12:44 : Fini l'analyse organique
+- 13:50 : Fait un diagramme de classe final et le chemin de l'application.
+- 13:52 : Je vais faire le glossaire.
+- 14:07 : Création d'une image de menu.
+- 14:15 : Pause
+- 14:25 : Retour en classe
+- 14:41 : Fini l'image de background, je l'ajoute au jeu maintenant
+- 14:52 : Ajouté une image de fond
+- 14:56 : Changé un peu l'affichage du menu
+- 15:30 : je crée le manuel utilisateur
+- 16:05 : Je sauvegarde tout et j'éteint le PC
+
+Aujourd'hui j'ai travaillé sur la documentation pour une bonne partie, et j'ai fini les tâches du planning pour le code.
+
+Demain je compte avancer entièrement sur la documentation et peut-être faire un peu de design pour l'application
 # Mardi 13 Mai 2025
 
 # Mercredi 14 Mai 2025

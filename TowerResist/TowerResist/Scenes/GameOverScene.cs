@@ -90,7 +90,7 @@ namespace TowerResist.Scenes
 			_gameOverLabel.Draw(new Vector2(Globals.WindowBounds.Width / 2 + _gameOverLabel.MeasureString().X / 2, Globals.WindowBounds.Height / 3 - _scoreLabel.MeasureString().Y), Color.White);
 			_scoreLabel.Draw(new Vector2(Globals.WindowBounds.Width / 2 + _scoreLabel.MeasureString().X / 2, Globals.WindowBounds.Height / 9 - _scoreLabel.MeasureString().Y), Color.White);
 			_durationLabel.Draw(new Vector2(Globals.WindowBounds.Width / 2 + _durationLabel.MeasureString().X / 2, Globals.WindowBounds.Height / 6 - _durationLabel.MeasureString().Y), Color.White);
-			_backButton.Draw();
+			_backButton.Draw(Color.White);
 		}
 	}
 }

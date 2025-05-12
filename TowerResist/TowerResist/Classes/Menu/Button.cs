@@ -87,10 +87,10 @@ namespace TowerResist.Classes.Menu
         /// <summary>
         /// Draws the button with the message on it
         /// </summary>
-        public void Draw()
+        public void Draw(Color color)
         {
             Globals.SpriteBatch.Draw(this.Texture, this.Rectangle, this.Colour);
-            Globals.SpriteBatch.DrawString(_font, _message, new Vector2(this.Position.X + (this.Rectangle.Width / 2 - _font.MeasureString(_message).X / 2), this.Position.Y + (this.Rectangle.Height / 2 - _font.MeasureString(_message).Y / 2)), Color.White);
+            Globals.SpriteBatch.DrawString(_font, _message, new Vector2(this.Position.X + (this.Rectangle.Width / 2 - _font.MeasureString(_message).X / 2), this.Position.Y + (this.Rectangle.Height / 2 - _font.MeasureString(_message).Y / 2)), color);
         }
 
     }
