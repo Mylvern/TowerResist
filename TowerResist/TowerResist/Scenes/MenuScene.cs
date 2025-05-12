@@ -1,6 +1,8 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Media;
+using System.IO;
+using System.Xml;
 using TowerResist.Classes.Menu;
 using TowerResist.Managers;
 
@@ -20,6 +22,8 @@ namespace TowerResist.Scenes
         private Button _playButton;
         private Button _quitButton;
         private Song _song;
+        private SpriteFont _font;
+        private Label _bestScoreLabel;
 
         private Texture2D _buttonTexture;
         private Point _size = new Point();
@@ -37,12 +41,25 @@ namespace TowerResist.Scenes
             _buttonTexture = Globals.Content.Load<Texture2D>("button");
 
             _size = new Point(_buttonTexture.Width * 3, _buttonTexture.Height * 2);
-            var position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, 100);
+            var position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, Globals.WindowBounds.Height / 4);
             var rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
             _playButton = new Button(_buttonTexture, position, rectangle, "Play");
-            position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, 300);
+            position = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, Globals.WindowBounds.Height / 2);
             rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
             _quitButton = new Button(_buttonTexture, position, rectangle, "Quit");
+
+            _font = Globals.Content.Load<SpriteFont>("buttonFont");
+
+			var score = new XmlDocument();
+			string path = Globals.GetFullPath("bestScore.xml");
+			if (path == null)
+				throw new FileNotFoundException();
+			score.Load(path);
+
+			var data = score.GetElementsByTagName("score")[0];
+			string bestScore = data.InnerText;
+
+            _bestScoreLabel = new Label($"Best score: {bestScore}", _font);
         }
 
         /// <summary>
@@ -82,6 +99,7 @@ namespace TowerResist.Scenes
         /// </summary>
         public override void Draw()
         {
+            _bestScoreLabel.Draw(new Vector2(Globals.WindowBounds.Width / 2 + _bestScoreLabel.MeasureString().X / 2, Globals.WindowBounds.Height / 6 - _bestScoreLabel.MeasureString().Y), Color.White);
             _playButton.Draw();
             _quitButton.Draw();
         }

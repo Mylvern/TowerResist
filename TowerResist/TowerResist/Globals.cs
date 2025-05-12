@@ -24,6 +24,13 @@ namespace TowerResist
 		/// </summary>
 		public static bool IsActive { get; set; }
 		public static int TILE_SIZE { get; set; } = 48;
+
+		public static int Score { get; set; } = 0;
+		/// <summary>
+		/// Game duration in seconds
+		/// </summary>
+		public static float GameDuration { get; set; } = 0;
+
 		public static TileMap Map { get; set; } = null;
 		public static ContentManager Content { get; set; }
 		public static SpriteBatch SpriteBatch { get; set; }

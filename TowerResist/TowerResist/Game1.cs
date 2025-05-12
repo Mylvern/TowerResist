@@ -10,9 +10,6 @@ namespace TowerResist
     {
         private GraphicsDeviceManager _graphics;
 		private GameManager _gameManager;
-		float _time = 0;
-		int calls = 0;
-
 		public Game1()
         {
             _graphics = new GraphicsDeviceManager(this);

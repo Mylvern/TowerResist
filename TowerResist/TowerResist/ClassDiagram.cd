@@ -1,184 +1,207 @@
 ﻿<?xml version="1.0" encoding="utf-8"?>
 <ClassDiagram MajorVersion="1" MinorVersion="1">
   <Class Name="TowerResist.Classes.Game.Map.Tiles.Base" Collapsed="true">
-    <Position X="8.75" Y="13.25" Width="1.5" />
+    <Position X="13" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAEAAAQAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Classes\Game\Map\Tiles\Base.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Map.Tiles.Grass" Collapsed="true">
-    <Position X="11" Y="13.25" Width="1.5" />
+    <Position X="14.75" Y="7.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAEA=</HashCode>
       <FileName>Classes\Game\Map\Tiles\Grass.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Map.Tiles.Sand" Collapsed="true">
-    <Position X="13.25" Y="13.25" Width="1.5" />
+    <Position X="16.5" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Classes\Game\Map\Tiles\Sand.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Map.Tile" Collapsed="true">
-    <Position X="11" Y="12" Width="1.5" />
+    <Position X="14.75" Y="6.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAQAAggAAAAAAAAAAAAAAAAAAAAIAAAIAAAA=</HashCode>
       <FileName>Classes\Game\Map\Tile.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Map.TileMap" Collapsed="true">
-    <Position X="19.75" Y="7" Width="1.5" />
+    <Position X="14.75" Y="5.5" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAABAggAgAAAAAAAAAAAAAAIAAAAAAAIAAAA=</HashCode>
       <FileName>Classes\Game\Map\TileMap.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Pathfinding.DefaultBlockedProvider" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="19.75" Y="5" Width="1.5" />
+    <Position X="21.25" Y="9" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAABAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
       <FileName>Classes\Game\Pathfinding\DefaultBlockedProvider.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
+    <Lollipop Orientation="Left" Position="0.1" />
   </Class>
   <Class Name="TowerResist.Classes.Game.Pathfinding.StraightNeighborProvider" Collapsed="true" BaseTypeListCollapsed="true">
-    <Position X="18" Y="7" Width="1.5" />
+    <Position X="21.25" Y="9.75" Width="2.25" />
     <TypeIdentifier>
       <HashCode>AAAAAAIAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Classes\Game\Pathfinding\StraightNeighborProvider.cs</FileName>
     </TypeIdentifier>
-    <Lollipop Position="0.2" Collapsed="true" />
+    <Lollipop Orientation="Left" Position="0.291" />
+  </Class>
+  <Class Name="TowerResist.Classes.Game.AnimatedSprite" Collapsed="true">
+    <Position X="13" Y="8.25" Width="1.5" />
+    <TypeIdentifier>
+      <HashCode>AAQAAAAAACAAZwDAAAAUBSAAAQAAIAAgoAAQgAgAAAE=</HashCode>
+      <FileName>Classes\Game\AnimatedSprite.cs</FileName>
+    </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Enemy" Collapsed="true">
-    <Position X="8.75" Y="9.25" Width="1.5" />
+    <Position X="18.25" Y="9.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAABAIAAAAoAAEAAAEAABQAAAAABABAAACAAEAAA=</HashCode>
+      <HashCode>AAwAgABAIAAAAoAAFQAAEAABQAAAAEFIBAAACBAMAYA=</HashCode>
       <FileName>Classes\Game\Enemy.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Projectile" Collapsed="true">
-    <Position X="11" Y="9.25" Width="1.5" />
+    <Position X="14.75" Y="9.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAACAAAAAAgAAACAAAAABAAAAAAAAAAAAAAAAAIA=</HashCode>
       <FileName>Classes\Game\Projectile.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Sniper" Collapsed="true">
-    <Position X="13.25" Y="10.75" Width="1.5" />
+    <Position X="10.75" Y="10.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAABgAQAAAICAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAwAAAAAAAAABgBQAAAICAAgAAAAAAAAAAEAAAAAAAA=</HashCode>
       <FileName>Classes\Game\Sniper.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.TeslaCoil" Collapsed="true">
-    <Position X="15.5" Y="10.75" Width="1.5" />
+    <Position X="12.75" Y="10.5" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAAAAAAAAAAABAAAAAAACAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAAAAAAAAAAABABAAAAACAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Classes\Game\TeslaCoil.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Tower" Collapsed="true">
-    <Position X="14.25" Y="9.25" Width="1.5" />
+    <Position X="11.75" Y="9.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAhAAABgBgAAEAAAAAAAAAAAAgAAAAAAAAAAAAA=</HashCode>
+      <HashCode>AAQAAAhAAABgBgAAEAAAAAAAAAAAAgAAAAAAACAAAAA=</HashCode>
       <FileName>Classes\Game\Tower.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Game.Wave" Collapsed="true">
-    <Position X="23.25" Y="7" Width="1.5" />
+    <Position X="18.25" Y="8.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAEEAQAAAwAAAAAABAAAAAEAAAFAAAAAgAAAAAI=</HashCode>
       <FileName>Classes\Game\Wave.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="TowerResist.Classes.Menu.Button">
-    <Position X="18" Y="11.75" Width="1.5" />
+  <Class Name="TowerResist.Classes.Menu.Button" Collapsed="true">
+    <Position X="28.25" Y="7.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAAAQAAAgAgAAAAAAAAAASggAAAEAIAsBAAAAA=</HashCode>
       <FileName>Classes\Menu\Button.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Menu.Label" Collapsed="true">
-    <Position X="21.5" Y="6" Width="1.5" />
+    <Position X="28.25" Y="8" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAEAAAAAgAAAAAAAAAAAACAAAAIAAAACAAAAAA=</HashCode>
       <FileName>Classes\Menu\Label.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Menu.TowerMenu" Collapsed="true">
-    <Position X="21.5" Y="7" Width="1.5" />
+    <Position X="10" Y="9.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAAABQAIAgAAAAAAgAAAAAQAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Classes\Menu\TowerMenu.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Classes.Sprite" Collapsed="true">
-    <Position X="12" Y="8" Width="1.5" />
+    <Position X="14.75" Y="8.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAQAAgAAgAAAABAAAAAAAAAAAAAIAgAIAAAA=</HashCode>
       <FileName>Classes\Sprite.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Managers.GameManager" Collapsed="true">
-    <Position X="23.25" Y="5" Width="1.5" />
+    <Position X="24" Y="5.25" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAQAAAgCAAAAAgAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=</HashCode>
       <FileName>Managers\GameManager.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="TowerResist.Managers.SceneManager">
-    <Position X="21.75" Y="11" Width="1.5" />
+  <Class Name="TowerResist.Managers.SceneManager" Collapsed="true">
+    <Position X="24" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>BAQAAAgAAAAAAgAAAAAEAAAAAAAAAAAAAAAAEAAAAAA=</HashCode>
       <FileName>Managers\SceneManager.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Scenes.GameOverScene" Collapsed="true">
-    <Position X="8.75" Y="6.25" Width="1.5" />
+    <Position X="24" Y="8" Width="1.5" />
+    <InheritanceLine Type="TowerResist.Scenes.Scene" ManuallyRouted="true">
+      <Path>
+        <Point X="24.75" Y="7.312" />
+        <Point X="24.75" Y="7.803" />
+        <Point X="24.75" Y="7.803" />
+        <Point X="24.75" Y="8" />
+      </Path>
+    </InheritanceLine>
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAgBAAAAAAAAAAAAAAAAAAAAAAAAAAAQ=</HashCode>
+      <HashCode>AAYAAAAAAAAAAgBAAAAAAAABTACAAAAAAAACAAIAAAQ=</HashCode>
       <FileName>Scenes\GameOverScene.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Scenes.GameScene" Collapsed="true">
-    <Position X="11" Y="6.25" Width="1.5" />
+    <Position X="22" Y="8" Width="1.5" />
+    <InheritanceLine Type="TowerResist.Scenes.Scene" ManuallyRouted="true">
+      <Path>
+        <Point X="24.75" Y="7.312" />
+        <Point X="24.75" Y="7.795" />
+        <Point X="22.75" Y="7.795" />
+        <Point X="22.75" Y="8" />
+      </Path>
+    </InheritanceLine>
     <TypeIdentifier>
-      <HashCode>AAQgAAAAAAAAAgBEAAQAAIAAAACAAgAIAUAIAAAAAEQ=</HashCode>
+      <HashCode>EgQgAAAAAAAAAgBEAAQAAIAAAACAAgAIAUAIAAAAAEQ=</HashCode>
       <FileName>Scenes\GameScene.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="TowerResist.Scenes.MenuScene">
-    <Position X="14" Y="3.75" Width="1.5" />
+  <Class Name="TowerResist.Scenes.MenuScene" Collapsed="true">
+    <Position X="26" Y="8" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAAAAAgBAAAIAAAABAAAAACAAAAAAAAIAAgQ=</HashCode>
+      <HashCode>AAQAAAAAAAAAAgBAAAIAAAABAACAACAAAAAAAAIEAgQ=</HashCode>
       <FileName>Scenes\MenuScene.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="TowerResist.Scenes.Scene">
-    <Position X="11" Y="1" Width="1.5" />
+  <Class Name="TowerResist.Scenes.Scene" Collapsed="true">
+    <Position X="24" Y="6.75" Width="1.5" />
     <TypeIdentifier>
       <HashCode>QAQIAAgAAAAAAgBAAAAAAAAAAAABAAAAAAAAAIAACAQ=</HashCode>
       <FileName>Scenes\Scene.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Game1" Collapsed="true">
-    <Position X="21.5" Y="5" Width="1.5" />
+    <Position X="24" Y="4.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAACAAgAwAACAAAAAAAAAAAAAACAAAAAAAAAAQ=</HashCode>
+      <HashCode>AAQAAAAACAAAAwAAAAAAAAAAAAAAAAACAAAAAAAAAAQ=</HashCode>
       <FileName>Game1.cs</FileName>
     </TypeIdentifier>
   </Class>
   <Class Name="TowerResist.Globals" Collapsed="true">
-    <Position X="18" Y="6" Width="1.5" />
+    <Position X="25.75" Y="4.25" Width="1.5" />
     <TypeIdentifier>
-      <HashCode>AAQAAAAAAhABAAAAEAAAAAAAAAAACgAAQAAEIAQEQAA=</HashCode>
+      <HashCode>AAQAAAAAAhABAAgAEAAAAAQAAAAACgAAQAAEIAQEQAA=</HashCode>
       <FileName>Globals.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Enum Name="TowerResist.Scenes.ScenesEnum">
-    <Position X="18" Y="8.25" Width="1.5" />
+  <Enum Name="TowerResist.Scenes.ScenesEnum" Collapsed="true">
+    <Position X="25.75" Y="6" Width="1.5" />
     <TypeIdentifier>
       <HashCode>AAAAAAAAAAAAAAAAAAAAAAAAAIAAAIEAAAAAAAAAAAA=</HashCode>
       <FileName>Scenes\ScenesEnum.cs</FileName>

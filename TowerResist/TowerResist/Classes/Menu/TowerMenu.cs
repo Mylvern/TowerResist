@@ -130,7 +130,7 @@ namespace TowerResist.Classes.Menu
 		}
 
 		/// <summary>
-		/// 
+		/// Updates every element
 		/// </summary>
 		/// <returns>true if a tower was placed, false otherwise</returns>
 		public bool Update(List<Tower> towers)

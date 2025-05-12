@@ -10,11 +10,11 @@ using System.Xml;
 namespace TowerResist.Classes.Game
 {
 	/// <summary>
-	/// File name: TeslaCoil.cs <br/>
+	/// File name: Sniper.cs <br/>
 	/// Author: Théo Neusser <br/>
 	/// Date: 2025-05-07 <br/>
 	/// Description: <br/><br/>
-	/// This class is a tower that shoots a projectile at a higher range
+	/// This class is a tower that aims at an enemy and shoots a projectile at a higher range
 	/// </summary>
 	public class Sniper : Tower
 	{
@@ -90,11 +90,7 @@ namespace TowerResist.Classes.Game
 					_enemyToAim = null;
 					return;
 				}
-				float dotProduct = _enemyToAim.Position.X * Position.X + _enemyToAim.Position.Y * Position.Y;
-				float lengths = _enemyToAim.Position.Length() * Position.Length();
 				float radians = MathF.Atan2(_enemyToAim.Position.X - Position.X, Position.Y - _enemyToAim.Position.Y);
-				// "Acos" => Arc cosine or cos^-1
-				//_rotation = MathHelper.ToDegrees(MathF.Acos(dotProduct / lengths));
 
 				_rotation = MathHelper.ToDegrees(radians);
 

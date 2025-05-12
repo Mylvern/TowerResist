@@ -161,10 +161,25 @@ Aujourd'hui je vais ajouter quelques simples fonctionnalités dans le jeu, et je
 
 Aujourd'hui j'ai un peu avancé sur la documentation technique, et j'ai mis le jeu plus au propre. Le jeu est presque terminé.
 
-Lundi prochain je compte finir le jeu en ajoutant le score, le temps de jeu et un bouton pour revenir au menu dans la scène de Game Over, ainsi que d'ajouter les meilleurs scores. J'avancerais ensuite sur la documentation.
+Lundi prochain je compte finir le jeu en ajoutant le score, le temps de jeu et un bouton pour revenir au menu dans la scène de Game Over, ainsi que d'ajouter les meilleurs scores. J'avancerai ensuite sur la documentation.
 
 # Lundi 12 Mai 2025
 
+Aujourd'hui, comme tâche sur le jeu, il ne me manque que d'afficher le score de fin, le meilleur score ainsi que la durée de jeu. Après ça j'avancerai sur la documentation et j’améliorerai peut-être le code.
+
+- 8:05 : Je commence à travailler sur la doc
+- 8:52 : Je continue sur l'analyse organique
+- 9:45 : Après avoir fait 1h40 de documentation je vais coder les dernières fonctionnalités.
+- 9:55 : Ajout du score dans le menu de Game Over.
+- 10:05 : Ajout du temps de jeu. 
+- 10:09 : Je vais maintenant ajouter un bouton dans le menu de game over pour revenir au menu.
+- 10:18 : bouton ajouté
+- 10:24 : J'ajoute une verification des paramètres XML pour les ennemis.
+- 10:29 : elle marche.
+- 10:31 : Je vais ajouter le meilleur score
+- 10:35 : j'ai créé le fichier
+- 10:45 : Fini d'ajouter le meilleur score
+- 10:48 : Retour à la documentation
 # Mardi 13 Mai 2025
 
 # Mercredi 14 Mai 2025

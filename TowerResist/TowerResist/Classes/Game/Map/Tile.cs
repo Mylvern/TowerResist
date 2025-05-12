@@ -7,7 +7,7 @@ namespace TowerResist.Classes.Game.Map
 	/// File name: Tile.cs <br/>
 	/// Author: Théo Neusser <br/>
 	/// Date: 2024-10-29 <br/>
-	/// Version: 2
+	/// Version: 2 <br/>
 	/// Description: <br/><br/>
 	/// Contains the basic building blocks for diffent tiles (e.g. Sand tiles, grass tiles) <br/>
 	/// </summary>

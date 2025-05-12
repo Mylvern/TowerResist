@@ -12,6 +12,13 @@ using TowerResist.Classes.Game.Map.Tiles;
 
 namespace TowerResist.Classes.Game
 {
+	/// <summary>
+	/// File name: Enemy.cs <br/>
+	/// Author: Théo Neusser <br/>
+	/// Date: 2025-05-06 <br/>
+	/// Description: <br/><br/>
+	/// This class is an enemy that follows a path given until it reaches the base. It disappears on contact with the base or when its HP reaches 0
+	/// </summary>
 	public class Enemy : Sprite
 	{
 		
@@ -34,7 +41,11 @@ namespace TowerResist.Classes.Game
 
 		public bool Destroyed;
 
-		private const int FOLLOWING_MARGIN = 5; 
+		private const int FOLLOWING_MARGIN = 5;
+
+		private const int DEFAULT_HP = 2;
+		private const int DEFAULT_SPEED = 1;
+		private const int DEFAULT_DAMAGE = 1;
 
 		public float HP { get => _hp; set => _hp = value; }
 
@@ -62,6 +73,19 @@ namespace TowerResist.Classes.Game
 				_hp = float.Parse(hp);
 			if (int .TryParse(damage, out _))
 				_damage = int.Parse(damage);
+
+			if (_hp <= 0.5f)
+			{
+				_hp = DEFAULT_HP;
+			}
+			if (_speed <= 0.5f)
+			{
+				_speed = DEFAULT_SPEED;
+			}
+			if (_damage <= 0.5f)
+			{
+				_damage = DEFAULT_DAMAGE;
+			}
 			_maxHP = _hp;
 			_speed *= Globals.TILE_SIZE; // (If speed is 3, that would mean 3px a second, instead of 3 tiles. We would want it to be 3 * 32 or 96px a second)
 			_hpBarTexture = Globals.Content.Load<Texture2D>("hp_bars/full_bar");

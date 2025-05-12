@@ -10,6 +10,13 @@ using System.Xml;
 
 namespace TowerResist.Classes.Game
 {
+	/// <summary>
+	/// File name: Projectile.cs <br/>
+	/// Author: Théo Neusser <br/>
+	/// Date: 2025-05-07 <br/>
+	/// Description: <br/><br/>
+	/// This class is a projectile that goes in the direction given until it hits a wall or enemy
+	/// </summary>
 	public class Projectile : Sprite
 	{
 		public Vector2 Direction { get; set; }

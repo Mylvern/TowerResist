@@ -11,6 +11,13 @@ using TowerResist.Classes.Game.Map.Tiles;
 
 namespace TowerResist.Classes.Game
 {
+	/// <summary>
+	/// File name: Wave.cs <br/>
+	/// Author: Théo Neusser <br/>
+	/// Date: 2025-05-06 <br/>
+	/// Description: <br/><br/>
+	/// This class spawns a number of enemy over a 5 second period. Each enemy's HP and Speed are increased based on the wave number
+	/// </summary>
 	public class Wave
 	{
 		public int WaveNumber { get; private set; }

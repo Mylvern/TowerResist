@@ -16,6 +16,7 @@ using TowerResist.Classes.Menu;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
+using System;
 
 
 namespace TowerResist.Scenes
@@ -43,6 +44,7 @@ namespace TowerResist.Scenes
 		private int _score;
 		private Base _base;
 
+		private float _gameDuration;
 		private SpriteFont _font;
 		private SoundEffect _levelUpSound;
         protected override void LoadContent()
@@ -141,11 +143,12 @@ namespace TowerResist.Scenes
 
 			_font = Globals.Content.Load<SpriteFont>("buttonFont");
 			_levelUpSound = Globals.Content.Load<SoundEffect>("level_up");
+			_gameDuration = 0;
 			ChooseTower();
 		}
 
 		/// <summary>
-		/// Calls the Update methods of ...
+		/// Updates the wave, the towers, the projectiles and the tower menu when the game is paused.
 		/// </summary>
 		public override void Update()
         {
@@ -153,6 +156,8 @@ namespace TowerResist.Scenes
 			{
 				Switching = true;
 				SwitchingScene = ScenesEnum.GameOverScene;
+				Globals.Score = _score;
+				Globals.GameDuration = _gameDuration;
 				return;
 			}
 			if (Keyboard.GetState().IsKeyDown(Keys.Escape))
@@ -163,7 +168,7 @@ namespace TowerResist.Scenes
 			}
 			if (!_paused)
 			{
-
+				_gameDuration += Globals.TotalSecondsElapsed;
 
 				int enemiesBefore = _currentWave.Enemies.Count;
 				_currentWave.Update(_base);
@@ -244,7 +249,9 @@ namespace TowerResist.Scenes
 			Globals.SpriteBatch.DrawString(_font, $"Base HP: {_base.HP}/{_base.MaxHP}", new Vector2(20, 50), Color.White);
 
 		}
-
+		/// <summary>
+		/// Pauses the game
+		/// </summary>
 		private void ChooseTower()
 		{
 			_paused = true;

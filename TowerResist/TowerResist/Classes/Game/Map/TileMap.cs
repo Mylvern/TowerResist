@@ -11,7 +11,7 @@ namespace TowerResist.Classes.Game.Map
 	/// File name: TileMap.cs <br/>
 	/// Author: Théo Neusser <br/>
 	/// Date: 2024-10-29 <br/>
-	/// Version: 2
+	/// Version: 2 <br/>
 	/// Description: <br/><br/>
 	/// Puts all the tiles together and holds them in one class
 	/// </summary>
