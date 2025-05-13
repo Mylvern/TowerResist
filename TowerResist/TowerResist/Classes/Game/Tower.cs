@@ -32,6 +32,8 @@ namespace TowerResist.Classes.Game
 		public bool SetPosition(Vector2 position)
 		{
 			Point tilePosition = new Point((int)MathF.Round(position.X / Globals.TILE_SIZE), (int)MathF.Round(position.Y / Globals.TILE_SIZE));
+			if (tilePosition.X < 0 || tilePosition.X >= Globals.Map.Tiles.GetLength(0) || tilePosition.Y < 0 || tilePosition.Y >= Globals.Map.Tiles.GetLength(1))
+				return false;
 			_tile = Globals.Map.Tiles[tilePosition.X, tilePosition.Y];
 			if (_tile is not Grass)
 			{

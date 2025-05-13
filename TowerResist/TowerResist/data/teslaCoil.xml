@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <tower>
     <range>2</range>
-    <firerate>0.5</firerate>
+    <firerate>0.25</firerate>
     <amount>10</amount>
     <damage>0.25</damage>
 </tower>

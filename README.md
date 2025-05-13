@@ -165,7 +165,7 @@ Lundi prochain je compte finir le jeu en ajoutant le score, le temps de jeu et u
 
 # Lundi 12 Mai 2025
 
-Aujourd'hui, comme tâche sur le jeu, il ne me manque que d'afficher le score de fin, le meilleur score ainsi que la durée de jeu. Après ça j'avancerai sur la documentation et j’améliorerai peut-être le code.
+Aujourd'hui, comme tâche sur le jeu, il ne me manque que d'afficher le score de fin, le meilleur score ainsi que la durée de jeu. Après ça j'avancerai sur la documentation et j'améliorerai peut-être le code.
 
 - 8:05 : Je commence à travailler sur la doc
 - 8:52 : Je continue sur l'analyse organique
@@ -198,6 +198,25 @@ Aujourd'hui j'ai travaillé sur la documentation pour une bonne partie, et j'ai 
 
 Demain je compte avancer entièrement sur la documentation et peut-être faire un peu de design pour l'application
 # Mardi 13 Mai 2025
+
+Aujourd'hui je vais avancer la documentation technique et le manuel utilisateur
+- 8:05 : J'avance sur le manuel utilisateur.
+- 8:27 : Je fais l'installation de l'environnement 
+- 8:45 : Je viens de me rendre compte qu'il manque quelque chose dans le jeu, je vais coder un indicateur lorsqu'on pose une tour.
+- 8:55 : Indicateur ajouté
+- 9:16 : Je suis entrain de polir ma documentation technique
+- 10:31 : Fini de faire la page de garde. 
+- 11:18 : J'ai mis à jour la planification et créé un glossaire
+- 11:35 : Je prend ma pause de midi
+- 12:41 : Fin de la pause
+- 13:11 : Création d'un nouveau son pour une tour (Le son déjà créé pose des problèmes)
+- 13:54 : Ajout du nouveau son
+- 14:52 : Je continue le manuel Utilisateur.
+- 16:03 : Je sauvegarde tout.
+
+Aujourd'hui j'ai fait beaucoup de polissage, en créant une icône, en faisant une page de garde et en changeant le son. 
+
+
 
 # Mercredi 14 Mai 2025
 

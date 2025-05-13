@@ -2,6 +2,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using SharpDX.DXGI;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
@@ -101,6 +102,16 @@ namespace TowerResist.Classes.Menu
 				if (!_dragging)
 				{
 					_label.Draw(new Vector2(_rect.X, _rect.Y), Color.Black);
+				}
+				else
+				{
+					int x = (int)MathF.Round((float)_rect.X / Globals.TILE_SIZE);
+					int y = (int)MathF.Round((float)_rect.Y / Globals.TILE_SIZE);
+					x *= Globals.TILE_SIZE;
+					y *= Globals.TILE_SIZE;
+					Texture2D texture = new Texture2D(Globals.GraphicsDevice, 1, 1);
+					texture.SetData(new Color[] { Color.Yellow });
+					Globals.SpriteBatch.Draw(texture, new Rectangle(x, y, Globals.TILE_SIZE, Globals.TILE_SIZE), Color.White * 0.5f);
 				}
 			}
 		}

@@ -53,14 +53,12 @@ namespace TowerResist.Classes.Game
 			enemiesPerWave += waveNumber;
 
 			_enemies = new List<Enemy>();
-			_enemies.Add(new Enemy(position));
-			_enemies.Last().HP += WaveNumber;
-			_enemies.Last().MaxHP += WaveNumber;
-			_enemiesSpawned++;
 			WaveNumber = waveNumber;
 			_delay = (float)SPAWNING_TIME / (float)enemiesPerWave;
 			_position = position;
 			_enemiesPerWave = enemiesPerWave;
+			AddEnemy();
+
 		}
 
 		public void Update(Base @base)
@@ -68,15 +66,7 @@ namespace TowerResist.Classes.Game
 			_secondsElapsed += Globals.TotalSecondsElapsed;
 			if (_secondsElapsed >= _delay && _enemiesSpawned < _enemiesPerWave)
 			{
-				Debug.WriteLine(WaveNumber);
-				_enemies.Add(new Enemy(_position));
-				_enemies.Last().HP += WaveNumber;
-				_enemies.Last().MaxHP += WaveNumber;
-				for (int i = 0; i < WaveNumber; i++)
-				{
-					_enemies.Last().Speed *= 1.1f;
-				}
-				_enemiesSpawned++;
+				AddEnemy();
 				_secondsElapsed = 0;
 			}
 
@@ -87,6 +77,18 @@ namespace TowerResist.Classes.Game
 			{
 				WaveActive = false;
 			}
+		}
+
+		private void AddEnemy()
+		{
+			_enemies.Add(new Enemy(_position));
+			_enemies.Last().HP += WaveNumber;
+			_enemies.Last().MaxHP += WaveNumber;
+			for (int i = 0; i < WaveNumber; i++)
+			{
+				_enemies.Last().Speed *= 1.1f;
+			}
+			_enemiesSpawned++;
 		}
 
 		public void Draw()
