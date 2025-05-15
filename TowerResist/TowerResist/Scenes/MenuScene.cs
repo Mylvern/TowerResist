@@ -39,29 +39,32 @@ namespace TowerResist.Scenes
 		/// </summary>
 		protected override void LoadContent()
         {
-            _buttonTexture = Globals.Content.Load<Texture2D>("button");
+			_font = Globals.Content.Load<SpriteFont>("buttonFont");
+			_buttonTexture = Globals.Content.Load<Texture2D>("button");
+			_background = Globals.Content.Load<Texture2D>("background");
 
-            _size = new Point(_buttonTexture.Width * 3, _buttonTexture.Height * 2);
+			_size = new Point(_buttonTexture.Width * 3, _buttonTexture.Height * 2);
+
             var position = new Vector2(_size.X / 2, Globals.WindowBounds.Height / 4);
-            var rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
-            _playButton = new Button(_buttonTexture, position, rectangle, "Play");
+            var rectangle = new Rectangle(position.ToPoint(), _size);
+            _playButton = new Button(_buttonTexture, rectangle, "Play");
+
             position = new Vector2(_size.X / 2, Globals.WindowBounds.Height / 2);
-            rectangle = new Rectangle((int)position.X, (int)position.Y, _size.X, _size.Y);
-            _quitButton = new Button(_buttonTexture, position, rectangle, "Quit");
-
-            _font = Globals.Content.Load<SpriteFont>("buttonFont");
-
-
+            rectangle = new Rectangle(position.ToPoint(), _size);
+            _quitButton = new Button(_buttonTexture, rectangle, "Quit");
         }
 
-        /// <summary>
-        /// Called when the scene is activated
-        /// </summary>
         public override void Activate()
         {
-            Switching = false;
+            NeedsToSwitch = false;
+
             MediaPlayer.Play(_song);
 
+			_bestScoreLabel = new Label($"Best score: {GetBestScore()}", _font);
+		}
+
+        private string GetBestScore()
+        {
 			var score = new XmlDocument();
 			string path = Globals.GetFullPath("bestScore.xml");
 			if (path == null)
@@ -69,10 +72,7 @@ namespace TowerResist.Scenes
 			score.Load(path);
 
 			var data = score.GetElementsByTagName("score")[0];
-			string bestScore = data.InnerText;
-
-			_bestScoreLabel = new Label($"Best score: {bestScore}", _font);
-			_background = Globals.Content.Load<Texture2D>("background");
+			return data.InnerText;
 		}
 
         /// <summary>
@@ -83,8 +83,8 @@ namespace TowerResist.Scenes
             bool buttonClicked = _playButton.Update();
             if (buttonClicked)
             {
-				Switching = true;
-                SwitchingScene = ScenesEnum.GameScene;
+				NeedsToSwitch = true;
+                SceneToSwitch = ScenesEnum.GameScene;
                 MediaPlayer.Stop();
                 return;
             }
@@ -92,7 +92,7 @@ namespace TowerResist.Scenes
             buttonClicked = _quitButton.Update();
             if (buttonClicked)
             {
-                Quitting = true;
+                IsQuitting = true;
                 return;
             }
 
@@ -104,7 +104,7 @@ namespace TowerResist.Scenes
         public override void Draw()
         {
             Globals.SpriteBatch.Draw(_background, new Rectangle(0, 0, Globals.WindowBounds.Width, Globals.WindowBounds.Height), Color.White);
-            _bestScoreLabel.Draw(new Vector2(Globals.WindowBounds.Width / 2 + _bestScoreLabel.MeasureString().X / 2, Globals.WindowBounds.Height / 6 - _bestScoreLabel.MeasureString().Y), Color.White);
+            _bestScoreLabel.Draw(new Vector2(_playButton.Rectangle.X + _bestScoreLabel.MeasureString().X, Globals.WindowBounds.Height / 6 - _bestScoreLabel.MeasureString().Y), Color.White);
             _playButton.Draw(Color.White);
             _quitButton.Draw(Color.White);
         }

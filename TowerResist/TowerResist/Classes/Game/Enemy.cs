@@ -57,6 +57,46 @@ namespace TowerResist.Classes.Game
 			Position = position;
 			Size = new Point(ENEMY_SIZE, ENEMY_SIZE);
 
+			SetXMLStats();
+			if (_hp <= 0.5f)
+			{
+				_hp = DEFAULT_HP;
+			}
+			if (_speed <= 0.5f)
+			{
+				_speed = DEFAULT_SPEED;
+			}
+			if (_damage <= 0.5f)
+			{
+				_damage = DEFAULT_DAMAGE;
+			}
+
+			_maxHP = _hp;
+			_speed *= Globals.TILE_SIZE; // (If speed is 3, that would mean 3px a second, instead of 3 tiles. We would want it to be 3 * 32 or 96px a second)
+			_hpBarTexture = Globals.Content.Load<Texture2D>("hp_bars/full_bar");
+
+			List<Texture2D> runningTextures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES_RUNNING; i++)
+			{
+				runningTextures.Add(Globals.Content.Load<Texture2D>($"enemy/Run/Version1_Run_{i}"));
+			}
+			_runningSprite = new AnimatedSprite(runningTextures, 0.1f);
+
+			List<Texture2D> dyingTextures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES_DYING; i++)
+			{
+				dyingTextures.Add(Globals.Content.Load<Texture2D>($"enemy/Death/Version1_Death1_{i}"));
+			}
+
+			_dyingSprite = new AnimatedSprite(dyingTextures, 0.1f);
+			_running = true;
+			Destroyed = false;
+			_deathSoundEffect = Globals.Content.Load<SoundEffect>("death_sound");
+			_soundPlayed = false;
+		}
+
+		private void SetXMLStats()
+		{
 			var enemy = new XmlDocument();
 			string path = Globals.GetFullPath("baseEnemy.xml");
 			if (path == null)
@@ -71,41 +111,10 @@ namespace TowerResist.Classes.Game
 				_speed = int.Parse(speed);
 			if (float.TryParse(hp, out _))
 				_hp = float.Parse(hp);
-			if (int .TryParse(damage, out _))
+			if (int.TryParse(damage, out _))
 				_damage = int.Parse(damage);
 
-			if (_hp <= 0.5f)
-			{
-				_hp = DEFAULT_HP;
-			}
-			if (_speed <= 0.5f)
-			{
-				_speed = DEFAULT_SPEED;
-			}
-			if (_damage <= 0.5f)
-			{
-				_damage = DEFAULT_DAMAGE;
-			}
-			_maxHP = _hp;
-			_speed *= Globals.TILE_SIZE; // (If speed is 3, that would mean 3px a second, instead of 3 tiles. We would want it to be 3 * 32 or 96px a second)
-			_hpBarTexture = Globals.Content.Load<Texture2D>("hp_bars/full_bar");
 
-			List<Texture2D> runningTextures = new List<Texture2D>();
-			for (int i = 0; i < NUMBER_OF_TEXTURES_RUNNING; i++)
-			{
-				runningTextures.Add(Globals.Content.Load<Texture2D>($"enemy/Run/Version1_Run_{i}"));
-			}
-			_runningSprite = new AnimatedSprite(runningTextures, 0.1f);
-			List<Texture2D> dyingTextures = new List<Texture2D>();
-			for (int i = 0; i < NUMBER_OF_TEXTURES_DYING; i++)
-			{
-				dyingTextures.Add(Globals.Content.Load<Texture2D>($"enemy/Death/Version1_Death1_{i}"));
-			}
-			_dyingSprite = new AnimatedSprite(dyingTextures, 0.1f);
-			_running = true;
-			Destroyed = false;
-			_deathSoundEffect = Globals.Content.Load<SoundEffect>("death_sound");
-			_soundPlayed = false;
 		}
 
 		public void Update(Base @base)

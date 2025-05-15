@@ -15,7 +15,7 @@ namespace TowerResist.Managers
     {
         public ScenesEnum ActiveScene { get; private set; }
         private readonly Dictionary<ScenesEnum, Scene> _scenes = new() { };
-        public bool Quitting { get; private set; } = false;
+        public bool IsQuitting { get; private set; } = false;
 
         /// <summary>
         /// Initializes the scenes and activates the Menu scene
@@ -29,31 +29,24 @@ namespace TowerResist.Managers
             _scenes[ActiveScene].Activate();
         }
 
-        /// <summary>
-        /// Switches scene with the scene given
-        /// </summary>
-        /// <param name="scene">Scene to switch to</param>
         public void SwitchScene(ScenesEnum scene)
         {
             ActiveScene = scene;
             _scenes[ActiveScene].Activate();
         }
 
-        /// <summary>
-        /// Updates the current scene and verifies if the scene needs to be switched
-        /// </summary>
         public void Update()
         {
             _scenes[ActiveScene].Update();
-            if (_scenes[ActiveScene].Switching)
+            if (_scenes[ActiveScene].NeedsToSwitch)
             {
-                SwitchScene(_scenes[ActiveScene].SwitchingScene);
+                SwitchScene(_scenes[ActiveScene].SceneToSwitch);
             }
 
-            Quitting = _scenes[ActiveScene].Quitting;
+            IsQuitting = _scenes[ActiveScene].IsQuitting;
         }
         /// <summary>
-        /// Draws the current scene
+        /// Clears the screen and draws the current scene
         /// </summary>
         public void Draw()
         {

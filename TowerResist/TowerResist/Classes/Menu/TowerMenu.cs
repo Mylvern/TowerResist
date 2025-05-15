@@ -65,7 +65,7 @@ namespace TowerResist.Classes.Menu
 				MouseState mouseState = Mouse.GetState();
 				Rectangle cursor = new Rectangle(mouseState.Position.X, mouseState.Position.Y, 1, 1);
 
-				if (cursor.Intersects(this._rect))
+				if (cursor.Intersects(this._rect) && Globals.IsActive)
 				{
 					if (mouseState.LeftButton == ButtonState.Pressed && _lastState.LeftButton == ButtonState.Released)
 					{
@@ -74,7 +74,7 @@ namespace TowerResist.Classes.Menu
 					}
 				}
 				
-				if (_dragging)
+				if (_dragging && Globals.IsActive)
 				{
 					if (mouseState.LeftButton != ButtonState.Pressed)
 					{
@@ -159,7 +159,7 @@ namespace TowerResist.Classes.Menu
 					{
 						towers.Add(new Sniper());
 					}
-					result = towers.Last().SetPosition(element.Position);
+					result = towers.Last().SetToTile(element.Position);
 					element.Position = element.InitialPosition;
 					if (!result)
 					{

@@ -216,12 +216,57 @@ Aujourd'hui je vais avancer la documentation technique et le manuel utilisateur
 
 Aujourd'hui j'ai fait beaucoup de polissage, en créant une icône, en faisant une page de garde et en changeant le son. 
 
+Demain je compte just travailler sur la documentation technique
 
 
 # Mercredi 14 Mai 2025
 
+Aujourd'hui je compte travailler sur la documentation technique pour ajouter quelques choses
+
+- 8:05 : Je vais ajouter l'analyse fonctionnelle
+- 8:45 : Fini l'analyse fonctionnelle
+- 9:13 : Fait que l'utilisateur obtienne les points lorsqu'un ennemi meurt et pas à la fin de l'animation
+- 9:40 : Je prends une pause jusqu'à 10:05
+- 10:12 : Je continue la documentation technique
+- 11:12 : Je viens de faire une analyse de la documentation technique avec Mme Moro pour voir ce que je peux améliorer.
+- 11:27 : Je vais reformuler la description du projet
+- 12:27 : Je vais ajouter les sauvegardes.
+- 12:42 : Elles sont ajoutées
+- 12:45 : Je vais ajouter l'arborescence des fichiers
+- 12:57 : Arborescence ajoutée
+- 13:08 : Je sauvegarde le PC avant la coupure de courant.
+- 15:06 : Je vais ajouter le lien au github
+- 15:34 : Source ajoutée
+- 15:37 : Je vais relire le code pour enlever/refactoriser ce qui n'est pas nécessaire
+- 15:40 : Changé pour qu'on ne puisse pas cliquer sur les boutons lorsque la fenêtre n'est pas active
+- 15:47 : Fait de même avec le menu des tours
+- 16:06 : Je refactorise le code
+- 16:17 : Je vais voir le projet des techniciens.
+- 16:22 : Je suis de retour en classe et je continue à refactoriser le code
+
+Aujourd'hui j'ai avancé la documentation et ai un peu amélioré le code.
+
+Demain je compte continuer à refactoriser le code, et ajouter plus de choses dans la documentation technique
+
 # Jeudi 15 Mai 2025
 
+Aujourd'hui je vais polir la documentation technique et refactoriser le code.
+
+- 8:10 : Je vais continuer à refactoriser le code
+- 8:44 : Je vais essayer d'expliquer l'algorithme A star dans la documentation
+- 9:24 : Je continue l'explication
+- 10:04 : Je fais un diagramme pour mieux expliquer
+- 11:05 : J'ai fini les diagrammes
+- 11:09 : Je vais chercher des liens pour l'explication de l'algorithme
+- 11:13 : Je modifie le texte de la méthodologie
+- 11:25 : Je change l'explication
+- 11:39 : Je prend ma pause de midi
+- 12:29 : Retour en classe  
+- 12:49 : Je continue à refactoriser le code
+- 13:16 : Je vais mettre à jour l'analyse organique
+- 13:56 : Je suis encore sur l'analyse organique
+- 14:00 : Fini de mettre à jour l'analyse organique
+- 14:01 : Visite avec M. Legojeu.
 # Lundi 19 Mai 2025
 
 # Mardi 20 Mai 2025

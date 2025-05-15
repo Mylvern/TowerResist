@@ -23,6 +23,20 @@ namespace TowerResist.Classes.Game
 		{
 			Texture = Globals.Content.Load<Texture2D>("towers/tesla/tesla");
 			Size = new Point(Globals.TILE_SIZE);
+
+			SetXMLStats();
+
+			_range *= Globals.TILE_SIZE;
+			List<Texture2D> textures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES; i++)
+			{
+				textures.Add(Globals.Content.Load<Texture2D>($"towers/tesla/tesla{i}"));
+			}
+			_animatedSprite = new AnimatedSprite(textures, 0.1f);
+		}
+
+		private void SetXMLStats()
+		{
 			var tower = new XmlDocument();
 			string path = Globals.GetFullPath("teslaCoil.xml");
 			if (path == null)
@@ -42,14 +56,6 @@ namespace TowerResist.Classes.Game
 				_numberOfProjectiles = int.Parse(amount);
 			if (float.TryParse(damage, out _))
 				_damage = float.Parse(damage);
-
-			_range *= Globals.TILE_SIZE;
-			List<Texture2D> textures = new List<Texture2D>();
-			for (int i = 0; i < NUMBER_OF_TEXTURES; i++)
-			{
-				textures.Add(Globals.Content.Load<Texture2D>($"towers/tesla/tesla{i}"));
-			}
-			_animatedSprite = new AnimatedSprite(textures, 0.1f);
 		}
 
 		protected override void Shoot(List<Projectile> projectiles)

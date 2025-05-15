@@ -1,7 +1,5 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using Microsoft.Xna.Framework.Input;
-using System.Diagnostics;
 using TowerResist.Managers;
 
 namespace TowerResist
@@ -45,7 +43,7 @@ namespace TowerResist
 			Globals.Update(gameTime);
 			Globals.IsActive = IsActive;
 			_gameManager.Update();
-			if (_gameManager.Quitting)
+			if (_gameManager.IsQuitting)
 			{
 				this.Exit();
 			}

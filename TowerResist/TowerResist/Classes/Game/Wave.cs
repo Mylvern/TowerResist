@@ -30,13 +30,29 @@ namespace TowerResist.Classes.Game
 		private float _secondsElapsed = 0;
 		private List<Enemy> _enemies;
 
-		public List<Enemy> Enemies { get => _enemies; private set => _enemies = value; }
+		public List<Enemy> Enemies { get; private set; }
 		private Vector2 _position;
 		private int _enemiesPerWave;
+
 
 		public bool WaveActive = true;
 
 		public Wave(int waveNumber, Vector2 position)
+		{
+			int enemiesPerWave = GetEnemiesPerWave();
+			enemiesPerWave += waveNumber;
+
+			_enemies = new List<Enemy>();
+			Enemies = new List<Enemy>();
+			WaveNumber = waveNumber;
+			_delay = (float)SPAWNING_TIME / (float)enemiesPerWave;
+			_position = position;
+			_enemiesPerWave = enemiesPerWave;
+			AddEnemy();
+
+		}
+
+		private int GetEnemiesPerWave()
 		{
 			var wave = new XmlDocument();
 			string path = Globals.GetFullPath("initialWave.xml");
@@ -50,15 +66,7 @@ namespace TowerResist.Classes.Game
 			if (int.TryParse(enemies, out _))
 				enemiesPerWave = int.Parse(enemies);
 
-			enemiesPerWave += waveNumber;
-
-			_enemies = new List<Enemy>();
-			WaveNumber = waveNumber;
-			_delay = (float)SPAWNING_TIME / (float)enemiesPerWave;
-			_position = position;
-			_enemiesPerWave = enemiesPerWave;
-			AddEnemy();
-
+			return enemiesPerWave;
 		}
 
 		public void Update(Base @base)
@@ -72,6 +80,7 @@ namespace TowerResist.Classes.Game
 
 			_enemies.ForEach(enemy => enemy.Update(@base));
 			_enemies.RemoveAll(enemy => enemy.Destroyed);
+			Enemies.RemoveAll(enemy => enemy.HP <= 0);
 
 			if (_enemies.Count == 0 && _enemiesSpawned >= _enemiesPerWave)
 			{
@@ -88,6 +97,7 @@ namespace TowerResist.Classes.Game
 			{
 				_enemies.Last().Speed *= 1.1f;
 			}
+			Enemies.Add(_enemies.Last());
 			_enemiesSpawned++;
 		}
 

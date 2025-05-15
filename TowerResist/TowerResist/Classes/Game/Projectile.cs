@@ -1,5 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using SharpDX.XAudio2;
 using System;
 using System.Collections.Generic;
 using System.IO;
@@ -34,6 +35,14 @@ namespace TowerResist.Classes.Game
 			Texture = Globals.Content.Load<Texture2D>("bullet");
 			Size = new Point(Texture.Width, Texture.Height);
 
+			SetXMLStats();
+
+			Speed *= Globals.TILE_SIZE;
+			Damage = damage;
+		}
+
+		private void SetXMLStats()
+		{
 			XmlDocument bullet = new XmlDocument();
 			string path = Globals.GetFullPath("projectile.xml");
 			if (path == null)
@@ -44,11 +53,7 @@ namespace TowerResist.Classes.Game
 			string speed = data.ChildNodes[0].InnerText;
 			if (int.TryParse(speed, out _))
 				Speed = int.Parse(speed);
-
-			Speed *= Globals.TILE_SIZE;
-			Damage = damage;
 		}
-
 		public void Update()
 		{
 			Position += Direction * Speed * Globals.TotalSecondsElapsed;

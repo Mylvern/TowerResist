@@ -41,18 +41,26 @@ namespace TowerResist.Scenes
 		/// </summary>
 		public override void Activate()
 		{
-			Switching = false;
+			NeedsToSwitch = false;
 			_titleFont = Globals.Content.Load<SpriteFont>("titleFont");
 			_font = Globals.Content.Load<SpriteFont>("buttonFont");
 			_gameOverLabel = new Label("Game Over!", _titleFont);
 			_scoreLabel = new Label($"Score: {Globals.Score}", _font);
 			_durationLabel = new Label($"Game duration: {new TimeSpan(hours: 0, minutes: 0, seconds: (int)MathF.Floor(Globals.GameDuration)).ToString()}", _font);
 			_buttonTexture = Globals.Content.Load<Texture2D>("button");
+
 			_size = new Point(_buttonTexture.Width * 3, _buttonTexture.Height * 2);
 			var pos = new Vector2(Globals.WindowBounds.Width / 2 - _size.X / 2, Globals.WindowBounds.Height - Globals.WindowBounds.Height / 4 - _size.Y / 2);
 			var rectangle = new Rectangle(pos.ToPoint(), _size);
-			_backButton = new Button(_buttonTexture, pos, rectangle, "Back");
+			_backButton = new Button(_buttonTexture, rectangle, "Back");
 
+			SetBestScore();
+
+
+		}
+
+		private void SetBestScore()
+		{
 			var score = new XmlDocument();
 			string path = Globals.GetFullPath("bestScore.xml");
 			if (path == null)
@@ -70,8 +78,6 @@ namespace TowerResist.Scenes
 				data.InnerText = Globals.Score.ToString();
 			}
 			score.Save(path);
-
-
 		}
 
 		public override void Update()
@@ -79,8 +85,8 @@ namespace TowerResist.Scenes
 			bool buttonClicked = _backButton.Update();
 			if (buttonClicked)
 			{
-				Switching = true;
-				SwitchingScene = ScenesEnum.MenuScene;
+				NeedsToSwitch = true;
+				SceneToSwitch = ScenesEnum.MenuScene;
 				return;
 			}
 		}

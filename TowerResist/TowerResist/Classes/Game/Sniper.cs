@@ -33,6 +33,24 @@ namespace TowerResist.Classes.Game
 			_animatedSprite = null;
 			Size = new Point(Globals.TILE_SIZE);
 
+			SetXMLStats();
+
+			_range *= Globals.TILE_SIZE;
+			_enemyToAim = null;
+
+			_sniperTop = Globals.Content.Load<Texture2D>("towers/sniper/top/sniperTop");
+			List<Texture2D> textures = new List<Texture2D>();
+			for (int i = 0; i < NUMBER_OF_TEXTURES; i++)
+			{
+				textures.Add(Globals.Content.Load<Texture2D>($"towers/sniper/base/base{i}"));
+			}
+			_animatedSprite = new AnimatedSprite(textures, 0.5f);
+
+			_shootingSound = Globals.Content.Load<SoundEffect>("sniper_sound");
+		}
+
+		private void SetXMLStats()
+		{
 			var tower = new XmlDocument();
 			string path = Globals.GetFullPath("sniper.xml");
 			if (path == null)
@@ -52,19 +70,6 @@ namespace TowerResist.Classes.Game
 				_numberOfProjectiles = int.Parse(amount);
 			if (float.TryParse(damage, out _))
 				_damage = float.Parse(damage);
-
-			_range *= Globals.TILE_SIZE;
-			_enemyToAim = null;
-
-			_sniperTop = Globals.Content.Load<Texture2D>("towers/sniper/top/sniperTop");
-			List<Texture2D> textures = new List<Texture2D>();
-			for (int i = 0; i < NUMBER_OF_TEXTURES; i++)
-			{
-				textures.Add(Globals.Content.Load<Texture2D>($"towers/sniper/base/base{i}"));
-			}
-			_animatedSprite = new AnimatedSprite(textures, 0.5f);
-
-			_shootingSound = Globals.Content.Load<SoundEffect>("sniper_sound");
 		}
 
 		public new void Update(List<Projectile> projectiles, List<Enemy> enemies)

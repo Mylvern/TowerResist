@@ -20,20 +20,13 @@ namespace TowerResist.Scenes
     /// </summary>
     public abstract class Scene
     {
-		/// <summary>
-		/// Defines if the game needs to switch scenes
-		/// </summary>
-		private bool _switching;
-		private bool _quitting;
-        protected ScenesEnum _switchingScene;
-        public ScenesEnum SwitchingScene { get => _switchingScene; set => _switchingScene = value; }
-        public bool Quitting { get => _quitting; protected set => _quitting = value; }
-		public bool Switching { get => _switching; set => _switching = value; }
+		private bool _needsToSwitch;
+		private bool _isQuitting;
+        protected ScenesEnum _sceneToSwitch;
+        public ScenesEnum SceneToSwitch { get => _sceneToSwitch; set => _sceneToSwitch = value; }
+        public bool IsQuitting { get => _isQuitting; protected set => _isQuitting = value; }
+		public bool NeedsToSwitch { get => _needsToSwitch; set => _needsToSwitch = value; }
 
-
-		/// <summary>
-		/// Calls LoadContent
-		/// </summary>
 		public Scene()
         {
             LoadContent();

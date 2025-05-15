@@ -17,6 +17,7 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using Microsoft.Xna.Framework.Audio;
 using System;
+using AStarNavigator.Providers;
 
 
 namespace TowerResist.Scenes
@@ -47,82 +48,27 @@ namespace TowerResist.Scenes
 		private float _gameDuration;
 		private SpriteFont _font;
 		private SoundEffect _levelUpSound;
-        protected override void LoadContent()
+
+		private const int UNBLOCKED_CASE = 1;
+
+		protected override void LoadContent()
         {
 
         }
-        /// <summary>
-        /// Called when the scene is activated. <br/>
-        /// </summary>
+		
         public override void Activate()
         {
-			// Game doesn't need to switch (just got activated)
-			Switching = false;
+
+			NeedsToSwitch = false;
 			XmlDocument map = new XmlDocument();
-            string path = Globals.GetFullPath("map.xml");
-			if (path == null)
-				throw new FileNotFoundException();
 
-			map.Load(path);
-			var mapsize = map.GetElementsByTagName("mapsize")[0];
-			string mapWidth = mapsize.Attributes["width"].Value;
-			string mapHeight = mapsize.Attributes["height"].Value;
-			if (int.TryParse(mapWidth, out _))
-				_mapWidth = int.Parse(mapWidth);
-			if (int.TryParse(mapHeight, out _))
-				_mapHeight = int.Parse(mapHeight);
-
-			var xmlPoints = map.GetElementsByTagName("points")[0].ChildNodes;
+			var xmlPoints = LoadXMLPoints(map);
 
 			List<AstarTile> points = new List<AstarTile>();
-			for (int i = 0; i < xmlPoints.Count; i++)
-			{
-				points.Add(new AstarTile(int.Parse(xmlPoints[i].Attributes["x"].Value), int.Parse(xmlPoints[i].Attributes["y"].Value)));
-			}
-			var tiles = new short[_mapWidth, _mapHeight];
-			for (int i = 0; i < _mapWidth; i++)
-			{
-				for (int j = 0; j < _mapHeight; j++)
-				{
-					tiles[i, j] = 1;
-				}
-			}
+			SetUpPoints(points, xmlPoints);
 
-			var navigator = new TileNavigator(
-				new DefaultBlockedProvider(tiles),  // Instance of: IBlockedProvider
-				new StraightNeighborProvider(),     // Instance of: INeighborProvider
-				new PythagorasAlgorithm(),          // Instance of: IDistanceAlgorithm
-				new ManhattanHeuristicAlgorithm()   // Instance of: IDistanceAlgorithm
-			);
-
-			List<AstarTile> _path = new List<AstarTile>();
-
-			for (int i = 0; i < points.Count - 1; i++)
-			{
-				_path = _path.Concat(navigator.Navigate(points[i], points[i + 1])).ToList();
-			}
-			points.RemoveRange(1, points.Count - 1);
-			_path = points.Concat(_path).ToList();
-			GameTile[,] mapTiles = new GameTile[_mapWidth, _mapHeight];
-
-
-			for (int i = 0; i < _mapWidth; i++)
-			{
-				for (int j = 0; j < _mapHeight; j++)
-				{
-
-					if (i == _path.Last().X && j == _path.Last().Y)
-					{
-						_base = new Base();
-						mapTiles[i, j] = _base;
-
-					}
-					else if (_path.Any(tile => tile.X == i && tile.Y == j))
-						mapTiles[i, j] = new Sand();
-					else
-						mapTiles[i, j] = new Grass();
-				}
-			}
+			var path = CreatePath(points);
+			_map = InitializeMap(path);
 
 			var xmlBase = map.GetElementsByTagName("base")[0];
 			string baseHP = xmlBase.Attributes["hp"].Value;
@@ -130,11 +76,11 @@ namespace TowerResist.Scenes
 				_base.HP = int.Parse(baseHP);
 
 			_base.MaxHP = _base.HP;
-			_map = new TileMap(new Point(_mapWidth, _mapHeight), mapTiles);
-			Globals.Map = _map;
-			Globals.EnemyPath = _path;
 
-			_currentWave = new Wave(0, new Vector2(_path.First().X * Globals.TILE_SIZE, _path.First().Y * Globals.TILE_SIZE));
+			Globals.Map = _map;
+			Globals.EnemyPath = path;
+
+			_currentWave = new Wave(0, new Vector2(path.First().X * Globals.TILE_SIZE, path.First().Y * Globals.TILE_SIZE));
 
 			_towerMenu = new TowerMenu();
 			_towers = new List<Tower>();
@@ -147,6 +93,82 @@ namespace TowerResist.Scenes
 			ChooseTower();
 		}
 
+		private List<AstarTile> CreatePath(List<AstarTile> points)
+		{
+			var tiles = new short[_mapWidth, _mapHeight];
+			for (int i = 0; i < _mapWidth; i++)
+			{
+				for (int j = 0; j < _mapHeight; j++)
+				{
+					tiles[i, j] = UNBLOCKED_CASE;
+				}
+			}
+			
+			var navigator = new TileNavigator(
+				new DefaultBlockedProvider(tiles),
+				new StraightNeighborProvider(),
+				new PythagorasAlgorithm(), // Computes distance between 2 neighbor tiles using Pythagoras' theorem.
+				new ManhattanHeuristicAlgorithm() // Computes distance between the first tile and the last tile
+			);
+
+
+			List<AstarTile> path = new List<AstarTile>();
+			for (int i = 0; i < points.Count - 1; i++)
+			{
+				path = path.Concat(navigator.Navigate(points[i], points[i + 1])).ToList();
+			}
+			points.RemoveRange(1, points.Count - 1);
+			path = points.Concat(path).ToList();
+
+			return path;
+		}
+	
+
+		private TileMap InitializeMap(List<AstarTile> path)
+		{
+			GameTile[,] mapTiles = new GameTile[_mapWidth, _mapHeight];
+
+
+			for (int i = 0; i < _mapWidth; i++)
+			{
+				for (int j = 0; j < _mapHeight; j++)
+				{
+
+					if (i == path.Last().X && j == path.Last().Y)
+					{
+						_base = new Base();
+						mapTiles[i, j] = _base;
+
+					}
+					else if (path.Any(tile => tile.X == i && tile.Y == j))
+						mapTiles[i, j] = new Sand();
+					else
+						mapTiles[i, j] = new Grass();
+				}
+			}
+
+			return new TileMap(new Point(_mapWidth, _mapHeight), mapTiles);
+		}
+
+		private XmlNodeList LoadXMLPoints(XmlDocument map)
+		{
+			string path = Globals.GetFullPath("map.xml");
+			if (path == null)
+				throw new FileNotFoundException();
+			map.Load(path);
+
+			var mapsize = map.GetElementsByTagName("mapsize")[0];
+			string mapWidth = mapsize.Attributes["width"].Value;
+			string mapHeight = mapsize.Attributes["height"].Value;
+
+			if (int.TryParse(mapWidth, out _))
+				_mapWidth = int.Parse(mapWidth);
+			if (int.TryParse(mapHeight, out _))
+				_mapHeight = int.Parse(mapHeight);
+
+			return map.GetElementsByTagName("points")[0].ChildNodes;
+		}
+
 		/// <summary>
 		/// Updates the wave, the towers, the projectiles and the tower menu when the game is paused.
 		/// </summary>
@@ -154,16 +176,16 @@ namespace TowerResist.Scenes
         {
 			if (_base.HP <= 0)
 			{
-				Switching = true;
-				SwitchingScene = ScenesEnum.GameOverScene;
+				NeedsToSwitch = true;
+				SceneToSwitch = ScenesEnum.GameOverScene;
 				Globals.Score = _score;
 				Globals.GameDuration = _gameDuration;
 				return;
 			}
 			if (Keyboard.GetState().IsKeyDown(Keys.Escape))
 			{
-				Switching = true;
-				SwitchingScene = ScenesEnum.MenuScene;
+				NeedsToSwitch = true;
+				SceneToSwitch = ScenesEnum.MenuScene;
 				return;
 			}
 			if (!_paused)
@@ -249,13 +271,20 @@ namespace TowerResist.Scenes
 			Globals.SpriteBatch.DrawString(_font, $"Base HP: {_base.HP}/{_base.MaxHP}", new Vector2(20, 50), Color.White);
 
 		}
-		/// <summary>
-		/// Pauses the game
-		/// </summary>
+
 		private void ChooseTower()
 		{
 			_paused = true;
 		}
 
-    }
+		private void SetUpPoints(List<AstarTile> points, XmlNodeList xmlPoints)
+		{
+			for (int i = 0; i < xmlPoints.Count; i++)
+			{
+				points.Add(new AstarTile(int.Parse(xmlPoints[i].Attributes["x"].Value), int.Parse(xmlPoints[i].Attributes["y"].Value)));
+			}
+
+		}
+
+	}
 }
