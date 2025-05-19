@@ -142,7 +142,7 @@
       <FileName>Managers\SceneManager.cs</FileName>
     </TypeIdentifier>
   </Class>
-  <Class Name="TowerResist.Scenes.GameOverScene">
+  <Class Name="TowerResist.Scenes.GameOverScene" Collapsed="true">
     <Position X="24" Y="8" Width="1.5" />
     <InheritanceLine Type="TowerResist.Scenes.Scene" ManuallyRouted="true">
       <Path>

@@ -49,7 +49,7 @@ namespace TowerResist.Classes.Menu
             Rectangle = rectangle;
             Colour = Color.Gray;
             _message = message;
-            _font = Globals.Content.Load<SpriteFont>("buttonFont");
+            _font = Globals.Content.Load<SpriteFont>("font");
         }
 
         /// <summary>

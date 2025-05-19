@@ -67,13 +67,6 @@
 /processorParam:TextureFormat=Color
 /build:button.png
 
-#begin buttonFont.spritefont
-/importer:FontDescriptionImporter
-/processor:FontDescriptionProcessor
-/processorParam:PremultiplyAlpha=True
-/processorParam:TextureFormat=Compressed
-/build:buttonFont.spritefont
-
 #begin death_sound.wav
 /importer:WavImporter
 /processor:SoundEffectProcessor
@@ -535,6 +528,13 @@
 /processorParam:MakeSquare=False
 /processorParam:TextureFormat=Color
 /build:enemy/Run/Version1_Run_9.png
+
+#begin font.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:font.spritefont
 
 #begin grass_tile.png
 /importer:TextureImporter

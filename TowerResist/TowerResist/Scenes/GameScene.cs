@@ -38,11 +38,9 @@ namespace TowerResist.Scenes
         private TileMap _map;
         private int _mapWidth;
 		private int _mapHeight;
-		private bool _paused = false;
 		private TowerMenu _towerMenu;
 		private List<Tower> _towers;
 		private List<Projectile> _projectiles;
-		private int _score;
 		private Base _base;
 
 		private float _gameDuration;
@@ -85,12 +83,12 @@ namespace TowerResist.Scenes
 			_towerMenu = new TowerMenu();
 			_towers = new List<Tower>();
 			_projectiles = new List<Projectile>();
-			_score = 0;
 
-			_font = Globals.Content.Load<SpriteFont>("buttonFont");
+			_font = Globals.Content.Load<SpriteFont>("font");
 			_levelUpSound = Globals.Content.Load<SoundEffect>("level_up");
 			_gameDuration = 0;
-			ChooseTower();
+
+			ExperienceManager.Init();
 		}
 
 		private List<AstarTile> CreatePath(List<AstarTile> points)
@@ -178,7 +176,7 @@ namespace TowerResist.Scenes
 			{
 				NeedsToSwitch = true;
 				SceneToSwitch = ScenesEnum.GameOverScene;
-				Globals.Score = _score;
+				Globals.Score = ExperienceManager.TotalScore;
 				Globals.GameDuration = _gameDuration;
 				return;
 			}
@@ -188,7 +186,7 @@ namespace TowerResist.Scenes
 				SceneToSwitch = ScenesEnum.MenuScene;
 				return;
 			}
-			if (!_paused)
+			if (!ExperienceManager.LeveledUp)
 			{
 				_gameDuration += Globals.TotalSecondsElapsed;
 
@@ -197,12 +195,7 @@ namespace TowerResist.Scenes
 				int enemiesRemoved = enemiesBefore - _currentWave.Enemies.Count;
 				if (enemiesRemoved > 0)
 				{
-					_score += enemiesRemoved;
-					if (_score % 5 == 0)
-					{
-						_levelUpSound.Play();
-						ChooseTower();
-					}
+					ExperienceManager.AddExperience(enemiesRemoved);
 				}
 				if (!_currentWave.WaveActive)
 				{
@@ -235,13 +228,13 @@ namespace TowerResist.Scenes
 				}
 				_projectiles.RemoveAll(projectile => projectile.Destroyed);
 			}
-			if (_paused)
+			if (ExperienceManager.LeveledUp)
 			{
 				bool result = _towerMenu.Update(_towers);
 
 				if (result)
 				{
-					_paused = false;
+					ExperienceManager.LeveledUp = false;
 				}
 			}
 		}
@@ -253,7 +246,7 @@ namespace TowerResist.Scenes
 			_map.Draw();
 			_currentWave.Draw();
 
-			if (_paused)
+			if (ExperienceManager.LeveledUp)
 			{
 				_towerMenu.Draw();
 			}
@@ -266,15 +259,10 @@ namespace TowerResist.Scenes
 				}
 				tower.Draw();
 			}
+			ExperienceManager.Draw();
 			_projectiles.ForEach(_projectile => _projectile.Draw());
-			Globals.SpriteBatch.DrawString(_font, $"Points: {_score % 5}/5", new Vector2(20, 20), Color.White);
 			Globals.SpriteBatch.DrawString(_font, $"Base HP: {_base.HP}/{_base.MaxHP}", new Vector2(20, 50), Color.White);
 
-		}
-
-		private void ChooseTower()
-		{
-			_paused = true;
 		}
 
 		private void SetUpPoints(List<AstarTile> points, XmlNodeList xmlPoints)

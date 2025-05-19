@@ -3,23 +3,25 @@ Prévu Aujourd'hui:
     Aujourd'hui en arrivant à 7:45 je prévoit de faire la planification entière, le Backlog, ainsi que les scénarios de tests
 
 Fait Aujourd'hui:
-    Aujourd'hui je suis arrivé en classe à 7:45.
-    À 8:05 je commence à lire l'énoncé TPI reçu par email.
-    - 8:50 : J'ai terminé de lire l'énoncé TPI et j'envoie aux experts et à mon formateur que je l'ai bien lù. 
-    - 8:56 : Je commence maintenant le planning prévisionnel.
-    - 9:12 : Je viens de me rendre compte que je devrait commencer avec le Backlog et ensuite la planification plutôt que l'inverse. Je commence donc le Backlog
-    - 9:40 : Je décide de ne pas prendre la pause afin d'arriver aux 7 heures tous les jours. Je suis toujours sur le Backlog
-    - 10:23 : J'ai presque fini le Backlog, je suis à 19 User Stories.
-    - 10:34 : J'ai fini le Backlog avec 24 User Stories. Je reprends donc le planning
-    - 11:40 : Je prends ma pause de midi.
-    - 12:15 : Je suis de retour en classe, je m'attaque au planning de nouveau
-    - 13:31 : J'ai presque fini le planning, je m'attaque à créer un Trello.
-    - 14:21 : Je prends une petite pause afin de boire
-    - 14:32 : Je suis de nouveau en classe
-    - 14:39 : J'ai fini Trello
-    - 14:54 : Après avoir parlé avec M. Garchery, j'attaque les scénarios de tests.
-    - 15:51 : J'ai fini les scénarios de tests. Je fini le planning avant de l'envoyer
-    - 16:11 : J'ai envoyé la planification prévisionnelle
+Aujourd'hui je suis arrivé en classe à 7:45.
+    
+- 8:05 : je commence à lire l'énoncé TPI reçu par email.
+- 8:50 : J'ai terminé de lire l'énoncé TPI et j'envoie aux experts et à mon formateur que je l'ai bien lù. 
+- 8:56 : Je commence maintenant le planning prévisionnel.
+- 9:12 : Je viens de me rendre compte que je devrait commencer avec le Backlog et ensuite la planification plutôt que l'inverse. Je commence donc le Backlog
+- 9:40 : Je décide de ne pas prendre la pause afin d'arriver aux 7 heures tous les jours. Je suis toujours sur le Backlog
+- 10:23 : J'ai presque fini le Backlog, je suis à 19 User Stories.
+- 10:34 : J'ai fini le Backlog avec 24 User Stories. Je reprends donc le planning
+- 11:40 : Je prends ma pause de midi.
+- 12:15 : Je suis de retour en classe, je m'attaque au planning de nouveau
+- 13:31 : J'ai presque fini le planning, je m'attaque à créer un Trello.
+- 14:21 : Je prends une petite pause afin de boire
+- 14:32 : Je suis de nouveau en classe
+- 14:39 : J'ai fini Trello
+- 14:54 : Après avoir parlé avec M. Garchery, j'attaque les scénarios de tests.
+- 15:51 : J'ai fini les scénarios de tests. Je fini le planning avant de l'envoyer
+- 16:11 : J'ai envoyé la planification prévisionnelle
+
 À faire demain:
     Demain je compte terminer les scénarios de tests, coder la classe pour lire les fichiers XML, commencé le code pour la map et faire un peu de documentation
 
@@ -216,7 +218,7 @@ Aujourd'hui je vais avancer la documentation technique et le manuel utilisateur
 
 Aujourd'hui j'ai fait beaucoup de polissage, en créant une icône, en faisant une page de garde et en changeant le son. 
 
-Demain je compte just travailler sur la documentation technique
+Demain je compte juste travailler sur la documentation technique
 
 
 # Mercredi 14 Mai 2025
@@ -266,9 +268,37 @@ Aujourd'hui je vais polir la documentation technique et refactoriser le code.
 - 13:16 : Je vais mettre à jour l'analyse organique
 - 13:56 : Je suis encore sur l'analyse organique
 - 14:00 : Fini de mettre à jour l'analyse organique
-- 14:01 : Visite avec M. Legojeu.
+- 14:01 : Visite avec M. Leguojeu.
+- 14:08 : Visite terminée
+- 14:15 : Je vais finir de revoir le code
+- 15:03 : Je continue le manuel utilisateur
+- 16:05 : Je sauvegarde tout.
+
+Aujourd'hui j'ai bien avancé sur la documentation technique avec l'explication de l'algorithme, j'ai aussi pas mal refactorisé le code.
+
+Lundi prochain je compte avancer la documentation technique et finir le manuel utilisateur.
 # Lundi 19 Mai 2025
 
+Aujourd'hui je vais changer la documentation technique comme indiqué par la correction reçu Vendredi. J'avancerai ensuite la doc technique et le manuel utilisateur
+
+- 8:05 : Je lis la correction
+- 8:12 : J'améliore la documentation
+- 8:19 : Je crée le graph du cycle de vie du jeu.
+- 8:33 : Graph créé
+- 8:40 : Cycle de vie créé
+- 8:55 : Je met à jour l'explication de l'algorithme
+- 9:08 : Fini une partie de la conclusion
+- 9:18 : Je finis le manuel utilisateur
+- 9:45 : Fini le manuel utilisateur
+- 10:27 : Conclusion finie.
+- 11:38 : Pause de midi
+- 12:39 : Retour en classe.
+- 13:01 : Fini le résumé du TPI.
+- 13:10 : Je continue de prendre en compte les corrections sur la version intermédiaire de la documentation technique.
+- 14:15 : Je prends une petite pause.
+- 14:32 : Je reviens en classe. Continue la correction.
+- 15:24 : Je sauvegarde la version finale de mon projet avant d'ajouter des améliorations
+- 15:55 : J'ai ajouté une amélioration, je vais push
 # Mardi 20 Mai 2025
 
 # Mercredi 21 Mai 2025

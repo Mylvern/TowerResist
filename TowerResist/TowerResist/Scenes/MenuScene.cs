@@ -39,7 +39,7 @@ namespace TowerResist.Scenes
 		/// </summary>
 		protected override void LoadContent()
         {
-			_font = Globals.Content.Load<SpriteFont>("buttonFont");
+			_font = Globals.Content.Load<SpriteFont>("font");
 			_buttonTexture = Globals.Content.Load<Texture2D>("button");
 			_background = Globals.Content.Load<Texture2D>("background");
 

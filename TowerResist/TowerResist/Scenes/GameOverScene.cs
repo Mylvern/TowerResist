@@ -43,7 +43,7 @@ namespace TowerResist.Scenes
 		{
 			NeedsToSwitch = false;
 			_titleFont = Globals.Content.Load<SpriteFont>("titleFont");
-			_font = Globals.Content.Load<SpriteFont>("buttonFont");
+			_font = Globals.Content.Load<SpriteFont>("font");
 			_gameOverLabel = new Label("Game Over!", _titleFont);
 			_scoreLabel = new Label($"Score: {Globals.Score}", _font);
 			_durationLabel = new Label($"Game duration: {new TimeSpan(hours: 0, minutes: 0, seconds: (int)MathF.Floor(Globals.GameDuration)).ToString()}", _font);
