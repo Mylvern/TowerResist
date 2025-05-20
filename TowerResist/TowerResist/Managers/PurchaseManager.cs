@@ -14,7 +14,7 @@ namespace TowerResist.Managers
 {
 	public static class PurchaseManager
 	{
-		public const int MONEY_PER_KILL = 5;
+		public const int MONEY_PER_KILL = 2;
 		public static int Money { get; private set; }
 		private static SpriteFont _font;
 		private static Vector2 _position;
@@ -31,7 +31,7 @@ namespace TowerResist.Managers
 
 		public static void Init()
 		{
-			Money = 0;
+			Money = 5;
 			_position = new Vector2(20, 50);
 			_font = Globals.Content.Load<SpriteFont>("font");
 			_upgrading = false;
@@ -105,7 +105,7 @@ namespace TowerResist.Managers
 			{
 				Globals.SpriteBatch.Draw(_texture, _upgradeRectangle, null, Color.White * 0.5f, 0, new Vector2(0, 0.5f), SpriteEffects.None, 0);
 				_upgradeButton.Draw(Color.White);
-				_costLabel.Draw(new Vector2(_upgradeButton.Rectangle.X + _costLabel.MeasureString().X, _upgradeButton.Rectangle.Y - _upgradeButton.Rectangle.Height - 5), Color.White);
+				_costLabel.Draw(new Vector2(_upgradeButton.Rectangle.X, _upgradeButton.Rectangle.Y - _upgradeButton.Rectangle.Height - 5), Color.White);
 			}
 		}
 	}

@@ -32,7 +32,8 @@ namespace TowerResist.Classes.Game
 			_animatedSprite = null;
 			Size = new Point(Globals.TILE_SIZE);
 			Level = 1;
-			UpgradeCost = 5;
+			UpgradeCost = 2;
+			PurchaseCost = 5;
 
 			SetXMLStats();
 
@@ -133,7 +134,7 @@ namespace TowerResist.Classes.Game
 		public override void Upgrade()
 		{
 			Level += 1;
-			UpgradeCost += 5;
+			UpgradeCost = (int)MathF.Round(UpgradeCost * 2.5f);
 			_damage += 1f;
 			_firerate = _firerate * 0.9f;
 		}

@@ -43,9 +43,13 @@ namespace TowerResist.Scenes
 		private List<Projectile> _projectiles;
 		private Base _base;
 
+		private bool _menuActive;
+		private Button _menuButton;
 		private float _gameDuration;
 		private SpriteFont _font;
 		private SoundEffect _levelUpSound;
+
+		private bool _paused;
 
 		private const int UNBLOCKED_CASE = 1;
 
@@ -89,7 +93,12 @@ namespace TowerResist.Scenes
 			_gameDuration = 0;
 
 			ExperienceManager.Init();
+			_paused = true;
 			PurchaseManager.Init();
+			var texture = Globals.Content.Load<Texture2D>("button");
+			Point size = new Point(texture.Width * 3, texture.Height * 2);
+			_menuButton = new Button(texture, new Rectangle(new Point(Globals.WindowBounds.Width - size.X, Globals.WindowBounds.Height - size.Y), size), "Menu");
+			_menuActive = false;
 		}
 
 		private List<AstarTile> CreatePath(List<AstarTile> points)
@@ -187,8 +196,14 @@ namespace TowerResist.Scenes
 				SceneToSwitch = ScenesEnum.MenuScene;
 				return;
 			}
-			if (!ExperienceManager.LeveledUp)
+			if (!_paused)
 			{
+				var result = _menuButton.Update();
+				if (result)
+				{
+					_menuActive = !_menuActive;
+					return;
+				}
 				_gameDuration += Globals.TotalSecondsElapsed;
 				PurchaseManager.Update();
 				int enemiesBefore = _currentWave.Enemies.Count;
@@ -230,15 +245,18 @@ namespace TowerResist.Scenes
 				}
 				_projectiles.RemoveAll(projectile => projectile.Destroyed);
 			}
-			if (ExperienceManager.LeveledUp)
+			if (_menuActive || _paused)
 			{
 				bool result = _towerMenu.Update(_towers);
 
 				if (result)
 				{
-					ExperienceManager.LeveledUp = false;
+					_menuActive = false;
+					_paused = false;
 				}
 			}
+
+
 		}
 		/// <summary>
 		/// Calls the Draw methods of ...
@@ -246,9 +264,10 @@ namespace TowerResist.Scenes
 		public override void Draw()
 		{
 			_map.Draw();
+			_menuButton.Draw(Color.White);
 			_currentWave.Draw();
 
-			if (ExperienceManager.LeveledUp)
+			if (_menuActive || _paused)
 			{
 				_towerMenu.Draw();
 			}

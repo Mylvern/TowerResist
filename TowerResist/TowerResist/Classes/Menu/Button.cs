@@ -90,5 +90,7 @@ namespace TowerResist.Classes.Menu
             Globals.SpriteBatch.DrawString(_font, _message, new Vector2(this.Rectangle.X + (this.Rectangle.Width / 2 - _font.MeasureString(_message).X / 2), this.Rectangle.Y + (this.Rectangle.Height / 2 - _font.MeasureString(_message).Y / 2)), color);
         }
 
+
+
     }
 }

@@ -2,6 +2,6 @@
 <tower>
     <range>2</range>
     <firerate>0.25</firerate>
-    <amount>4</amount>
-    <damage>0.4</damage>
+    <amount>8</amount>
+    <damage>0.2</damage>
 </tower>

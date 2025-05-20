@@ -91,10 +91,15 @@ namespace TowerResist.Classes.Game
 		private void AddEnemy()
 		{
 			_enemies.Add(new Enemy(_position));
-			_enemies.Last().HP += WaveNumber;
-			_enemies.Last().MaxHP += WaveNumber;
+			_enemies.Last().HP += WaveNumber * 2;
+			_enemies.Last().MaxHP += WaveNumber * 2;
 			for (int i = 0; i < WaveNumber; i++)
 			{
+				if (_enemies.Last().Speed * 1.1f > Enemy.MAX_SPEED)
+				{
+					_enemies.Last().Speed = Enemy.MAX_SPEED;
+					break;
+				}
 				_enemies.Last().Speed *= 1.1f;
 			}
 			Enemies.Add(_enemies.Last());

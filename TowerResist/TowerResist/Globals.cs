@@ -23,7 +23,7 @@ namespace TowerResist
 		/// Makes sure certain actions don't happen when the window isn't active.
 		/// </summary>
 		public static bool IsActive { get; set; }
-		public static int TILE_SIZE { get; set; } = 48;
+		public const int TILE_SIZE = 48;
 
 		public static int Score { get; set; } = 0;
 		/// <summary>

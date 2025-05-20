@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using TowerResist.Classes.Game.Map;
 using TowerResist.Classes.Game.Map.Tiles;
+using TowerResist.Managers;
 
 namespace TowerResist.Classes.Game
 {
@@ -25,6 +26,7 @@ namespace TowerResist.Classes.Game
 
 		public int Level;
 		public int UpgradeCost { get; protected set; }
+		public int PurchaseCost { get; protected set; }
 		protected AnimatedSprite _animatedSprite;
 
 
@@ -45,9 +47,11 @@ namespace TowerResist.Classes.Game
 			} else
 			{
 				if (((Grass)_tile).Tower != null)
-				{
 					return false;
-				}
+
+				if (PurchaseManager.Money < this.PurchaseCost)
+					return false;
+
 				((Grass)_tile).Tower = this;
 			}
 			Position = tilePosition.ToVector2() * Globals.TILE_SIZE;

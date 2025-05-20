@@ -29,13 +29,13 @@ namespace TowerResist.Classes.Game
 		private float _hp;
 		private float _maxHP;
 		private int _damage;
-		private int _currentIndex = 0;
+		public int CurrentIndex = 0;
 		private AnimatedSprite _runningSprite;
 		private const int NUMBER_OF_TEXTURES_RUNNING = 25;
 		private AnimatedSprite _dyingSprite;
 		private const int NUMBER_OF_TEXTURES_DYING = 13;
 
-		private bool _running;
+		public bool Running;
 
 		private bool _soundPlayed;
 
@@ -43,6 +43,7 @@ namespace TowerResist.Classes.Game
 
 		private const int FOLLOWING_MARGIN = 5;
 
+		public const float MAX_SPEED = 20f * Globals.TILE_SIZE;
 		private const int DEFAULT_HP = 2;
 		private const int DEFAULT_SPEED = 1;
 		private const int DEFAULT_DAMAGE = 1;
@@ -89,7 +90,7 @@ namespace TowerResist.Classes.Game
 			}
 
 			_dyingSprite = new AnimatedSprite(dyingTextures, 0.1f);
-			_running = true;
+			Running = true;
 			Destroyed = false;
 			_deathSoundEffect = Globals.Content.Load<SoundEffect>("death_sound");
 			_soundPlayed = false;
@@ -107,8 +108,8 @@ namespace TowerResist.Classes.Game
 			string speed = data.ChildNodes[0].InnerText;
 			string hp = data.ChildNodes[1].InnerText;
 			string damage = data.ChildNodes[2].InnerText;
-			if (int.TryParse(speed, out _))
-				_speed = int.Parse(speed);
+			if (float.TryParse(speed, out _))
+				_speed = float.Parse(speed);
 			if (float.TryParse(hp, out _))
 				_hp = float.Parse(hp);
 			if (int.TryParse(damage, out _))
@@ -129,7 +130,7 @@ namespace TowerResist.Classes.Game
 				}
 				if (!_dyingSprite.PlayedOnce)
 				{
-					_running = false;
+					Running = false;
 					_runningSprite.Stop();
 					_dyingSprite.Start();
 					_dyingSprite.Update();
@@ -141,19 +142,19 @@ namespace TowerResist.Classes.Game
 
 				return;
 			}
-			if (!_runningSprite.Active && _running)
+			if (!_runningSprite.Active && Running)
 				_runningSprite.Start();
 			_runningSprite.Update();
-			Tile tile = Globals.EnemyPath[_currentIndex];
+			Tile tile = Globals.EnemyPath[CurrentIndex];
 			FollowPath(tile);
 			int x = tile.X * Globals.TILE_SIZE;
 			int y = tile.Y * Globals.TILE_SIZE;
 			if (Position.X < x + FOLLOWING_MARGIN &&  Position.X > x - FOLLOWING_MARGIN && Position.Y < y + FOLLOWING_MARGIN && Position.Y > y - FOLLOWING_MARGIN)
 			{
-				_currentIndex++;
-				if (_currentIndex >= Globals.EnemyPath.Count)
+				CurrentIndex++;
+				if (CurrentIndex >= Globals.EnemyPath.Count)
 				{
-					_currentIndex = Globals.EnemyPath.Count - 1;
+					CurrentIndex = Globals.EnemyPath.Count - 1;
 					HP = 0;
 					@base.HP -= _damage;
 				}
@@ -176,19 +177,19 @@ namespace TowerResist.Classes.Game
 		public void Draw()
 		{
 			//Globals.SpriteBatch.Draw(Texture, new Rectangle(Position.ToPoint(), Size), Color.White);
-			if (_running)
+			if (Running)
 			{
 				float scaleX = (float)Globals.TILE_SIZE / _runningSprite.SourceRectangles[_runningSprite.Frame].Width;
 				Globals.SpriteBatch.Draw(_hpBarTexture, new Vector2(Position.X, Position.Y - _hpBarTexture.Height), Color.White);
 
 
-				_runningSprite.Draw(Position, new Vector2(scaleX, scaleX), SpriteEffects.None, 0, Vector2.Zero);
+				_runningSprite.Draw(Position, new Vector2(scaleX, scaleX), SpriteEffects.None, 0, new Vector2(0.5f, 0.5f));
 			}
 			else
 			{
 				float scaleX = (float)Globals.TILE_SIZE / _dyingSprite.SourceRectangles[_dyingSprite.Frame].Width;
 
-				_dyingSprite.Draw(Position, new Vector2(scaleX, scaleX), SpriteEffects.None, 0, Vector2.Zero);
+				_dyingSprite.Draw(Position, new Vector2(scaleX, scaleX), SpriteEffects.None, 0, new Vector2(0.5f, 0.5f));
 			}
 
 		}

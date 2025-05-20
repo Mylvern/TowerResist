@@ -315,6 +315,19 @@ Aujourd'hui je compte avancer sur le code et ajouter de nouvelles fonctionnalit�
 - 9:07 : Ajouté une amélioration
 - 9:20 : Je vais rendre l'amélioration plus agréable
 - 9:22 : Je change le fait que l'on puisse améliorer sans assez d'argent
+- 9:40 : Je prend une pause
+- 10:05 : Je vais faire que le jeu ne pause pas lors d'un level-up
+- 10:13 : Fini
+- 10:51 : Je change les valeurs pour rendre le jeu plus difficile
+- 11:01 : Je vais enlever les niveaux
+- 11:25 : J'ai ajouté un coût pour ajouter une tour
+- 11:40 : Pause de midi
+- 12:42 : Je vais ajouter une vitesse maximale
+- 12:46 : Je vais centrer les ennemis
+- 12:51 : Je vais ajouter une animation dans le menu
+- 13:17 : Animation terminée
+- 13:25 : Je vais faire un menu hamburger dans le jeu pour acheter des tours
+- 14:12 : J'ai ajouté un menu avec un bouton pour ajouter une tour, et j'ai changé le fait que le menu s'affiche lors d'un level up en donnant de la monnaie en échange
 
 # Mercredi 21 Mai 2025
 

@@ -23,7 +23,8 @@ namespace TowerResist.Classes.Game
 			Texture = Globals.Content.Load<Texture2D>("towers/tesla/tesla");
 			Size = new Point(Globals.TILE_SIZE);
 			Level = 1;
-			UpgradeCost = 5;
+			UpgradeCost = 3;
+			PurchaseCost = 8;
 
 			SetXMLStats();
 
@@ -76,9 +77,12 @@ namespace TowerResist.Classes.Game
 		public override void Upgrade()
 		{
 			Level += 1;
-			UpgradeCost += 5;
-			_damage += 0.2f;
-			_numberOfProjectiles += 2;
+			UpgradeCost = (int)MathF.Round(UpgradeCost * 2.5f);
+			_damage += 0.05f;
+			if (Level % 3 == 0)
+			{
+				_numberOfProjectiles += 1;
+			}
 		}
 	}
 }

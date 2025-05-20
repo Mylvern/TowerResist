@@ -1,11 +1,6 @@
 ﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using TowerResist.Classes.Game.Map.Tiles;
 
 namespace TowerResist.Managers
 {
@@ -17,8 +12,6 @@ namespace TowerResist.Managers
 		private static Vector2 _textPosition;
 		private static float _expNeeded;
 
-		public static bool LeveledUp { get; set; }
-
 		public static int TotalScore { get; private set; }
 
 		public static void Init()
@@ -28,13 +21,12 @@ namespace TowerResist.Managers
 			TotalScore = 0;
 			_expNeeded = 5;
 			_textPosition = new(20, 20);
-			LeveledUp = true;
 			_font = Globals.Content.Load<SpriteFont>("font");
 		}
 
 		private static void LevelUp()
 		{
-			LeveledUp = true;
+			PurchaseManager.AddMoney(25);
 		}
 
 		public static void AddExperience(int amount)

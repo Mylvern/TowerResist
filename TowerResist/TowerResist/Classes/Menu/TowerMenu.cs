@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Xml.Linq;
 using TowerResist.Classes.Game;
+using TowerResist.Managers;
 
 namespace TowerResist.Classes.Menu
 {
@@ -49,7 +50,7 @@ namespace TowerResist.Classes.Menu
 				_texture = tower.Texture;
 				Tower = tower;
 				_dragging = false;
-				_rect = new Rectangle(position.ToPoint(), new Point((int)_label.MeasureString().X + _texture.Width, _texture.Height));
+				_rect = new Rectangle(position.ToPoint(), new Point(_texture.Width + (int)_label.MeasureString().X, _texture.Height));
 				_rect.Location = new Point((int)(_rect.X + _label.MeasureString().X), _rect.Y);
 				InitialPosition = _rect.Location.ToVector2();
 			}
@@ -101,7 +102,7 @@ namespace TowerResist.Classes.Menu
 				Globals.SpriteBatch.Draw(_texture, new Vector2(_rect.X, _rect.Y), Color.White);
 				if (!_dragging)
 				{
-					_label.Draw(new Vector2(_rect.X, _rect.Y), Color.Black);
+					_label.Draw(new Vector2(_rect.X - _label.MeasureString().X, _rect.Y), Color.Black);
 				}
 				else
 				{
@@ -110,7 +111,12 @@ namespace TowerResist.Classes.Menu
 					x *= Globals.TILE_SIZE;
 					y *= Globals.TILE_SIZE;
 					Texture2D texture = new Texture2D(Globals.GraphicsDevice, 1, 1);
-					texture.SetData(new Color[] { Color.Yellow });
+					Color color = Color.Green;
+					if (PurchaseManager.Money < this.Tower.PurchaseCost)
+					{
+						color = Color.Red;
+					}
+					texture.SetData(new Color[] { color });
 					Globals.SpriteBatch.Draw(texture, new Rectangle(x, y, Globals.TILE_SIZE, Globals.TILE_SIZE), Color.White * 0.5f);
 				}
 			}
@@ -134,9 +140,10 @@ namespace TowerResist.Classes.Menu
 			int startY = _rectangle.Y + 20;
 
 			_elements = new List<MenuElement>();
-			_elements.Add(new MenuElement(new Label("Tesla Coil:", Globals.Content.Load<SpriteFont>("font")), new TeslaCoil(), new Vector2(startX, startY)));
+			_elements.Add(new MenuElement(new Label("Sniper (5g):", Globals.Content.Load<SpriteFont>("font")), new Sniper(), new Vector2(startX, startY)));
 			startY += _elements[0].Texture.Height * 2;
-			_elements.Add(new MenuElement(new Label("Sniper:", Globals.Content.Load<SpriteFont>("font")), new Sniper(), new Vector2(startX, startY)));
+			_elements.Add(new MenuElement(new Label("Tesla Coil (8g):", Globals.Content.Load<SpriteFont>("font")), new TeslaCoil(), new Vector2(startX, startY)));
+
 
 		}
 
@@ -166,6 +173,8 @@ namespace TowerResist.Classes.Menu
 						towers.RemoveAt(towers.Count - 1);
 						return false;
 					}
+					PurchaseManager.AddMoney(-element.Tower.PurchaseCost);
+
 					return true;
 				}
 			}

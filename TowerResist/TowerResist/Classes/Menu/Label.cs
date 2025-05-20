@@ -35,7 +35,6 @@ namespace TowerResist.Classes.Menu
         /// <param name="position">position of the thing the label precedes</param>
         public void Draw(Vector2 position, Color textColor)
         {
-            position = new Vector2(position.X - _font.MeasureString(_text).X, position.Y + _font.MeasureString(_text).Y / 2);
             Globals.SpriteBatch.DrawString(_font, _text, position, textColor);
         }
 
