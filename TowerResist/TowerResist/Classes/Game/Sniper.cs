@@ -18,7 +18,6 @@ namespace TowerResist.Classes.Game
 	/// </summary>
 	public class Sniper : Tower
 	{
-		private int _numberOfProjectiles;
 		private float _rotation;
 		private Enemy _enemyToAim;
 		private const int NUMBER_OF_TEXTURES = 3;
@@ -32,6 +31,8 @@ namespace TowerResist.Classes.Game
 			Texture = Globals.Content.Load<Texture2D>("towers/sniper/sniper");
 			_animatedSprite = null;
 			Size = new Point(Globals.TILE_SIZE);
+			Level = 1;
+			UpgradeCost = 5;
 
 			SetXMLStats();
 
@@ -129,6 +130,12 @@ namespace TowerResist.Classes.Game
 			_shootingSound.Play();
 		}
 
-
+		public override void Upgrade()
+		{
+			Level += 1;
+			UpgradeCost += 5;
+			_damage += 1f;
+			_firerate = _firerate * 0.9f;
+		}
 	}
 }

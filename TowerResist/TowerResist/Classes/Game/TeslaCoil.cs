@@ -16,13 +16,14 @@ namespace TowerResist.Classes.Game
 	/// </summary>
 	public class TeslaCoil : Tower
 	{
-		private int _numberOfProjectiles;
 		private const int NUMBER_OF_TEXTURES = 5;
 		
 		public TeslaCoil()
 		{
 			Texture = Globals.Content.Load<Texture2D>("towers/tesla/tesla");
 			Size = new Point(Globals.TILE_SIZE);
+			Level = 1;
+			UpgradeCost = 5;
 
 			SetXMLStats();
 
@@ -72,6 +73,12 @@ namespace TowerResist.Classes.Game
 			}
 		}
 
-
+		public override void Upgrade()
+		{
+			Level += 1;
+			UpgradeCost += 5;
+			_damage += 0.2f;
+			_numberOfProjectiles += 2;
+		}
 	}
 }

@@ -21,6 +21,10 @@ namespace TowerResist.Classes.Game
 		protected float _timer;
 		protected Tile _tile;
 		protected float _damage;
+		protected int _numberOfProjectiles;
+
+		public int Level;
+		public int UpgradeCost { get; protected set; }
 		protected AnimatedSprite _animatedSprite;
 
 
@@ -40,11 +44,11 @@ namespace TowerResist.Classes.Game
 				return false;
 			} else
 			{
-				if (((Grass)_tile).Used)
+				if (((Grass)_tile).Tower != null)
 				{
 					return false;
 				}
-				((Grass)_tile).Used = true;
+				((Grass)_tile).Tower = this;
 			}
 			Position = tilePosition.ToVector2() * Globals.TILE_SIZE;
 			Position = new Vector2(Position.X + Globals.TILE_SIZE / 2, Position.Y + Globals.TILE_SIZE / 2);	
@@ -74,6 +78,8 @@ namespace TowerResist.Classes.Game
 		}
 
 		protected abstract void Shoot(List<Projectile> projectiles);
+
+		public abstract void Upgrade();
 
 		public void Draw()
 		{

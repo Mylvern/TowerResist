@@ -89,6 +89,7 @@ namespace TowerResist.Scenes
 			_gameDuration = 0;
 
 			ExperienceManager.Init();
+			PurchaseManager.Init();
 		}
 
 		private List<AstarTile> CreatePath(List<AstarTile> points)
@@ -189,13 +190,14 @@ namespace TowerResist.Scenes
 			if (!ExperienceManager.LeveledUp)
 			{
 				_gameDuration += Globals.TotalSecondsElapsed;
-
+				PurchaseManager.Update();
 				int enemiesBefore = _currentWave.Enemies.Count;
 				_currentWave.Update(_base);
 				int enemiesRemoved = enemiesBefore - _currentWave.Enemies.Count;
 				if (enemiesRemoved > 0)
 				{
 					ExperienceManager.AddExperience(enemiesRemoved);
+					PurchaseManager.AddMoney(enemiesRemoved * PurchaseManager.MONEY_PER_KILL);
 				}
 				if (!_currentWave.WaveActive)
 				{
@@ -260,8 +262,9 @@ namespace TowerResist.Scenes
 				tower.Draw();
 			}
 			ExperienceManager.Draw();
+			PurchaseManager.Draw();
 			_projectiles.ForEach(_projectile => _projectile.Draw());
-			Globals.SpriteBatch.DrawString(_font, $"Base HP: {_base.HP}/{_base.MaxHP}", new Vector2(20, 50), Color.White);
+			Globals.SpriteBatch.DrawString(_font, $"Base HP: {_base.HP}/{_base.MaxHP}", new Vector2(20, 80), Color.White);
 
 		}
 

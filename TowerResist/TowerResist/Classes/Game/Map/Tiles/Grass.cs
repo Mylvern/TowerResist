@@ -16,12 +16,12 @@ namespace TowerResist.Classes.Game.Map.Tiles
 	/// </summary>
 	public class Grass : Tile
 	{
-		public bool Used;
+		public Tower Tower { get; set; }
 		public Grass()
 		{
 			_size = new(Globals.TILE_SIZE, Globals.TILE_SIZE);
 			_texture = Globals.Content.Load<Texture2D>("grass_tile");
-			Used = false;
+			Tower = null;
 		}
 	}
 }

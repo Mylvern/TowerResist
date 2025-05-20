@@ -292,14 +292,29 @@ Aujourd'hui je vais changer la documentation technique comme indiqué par la cor
 - 9:45 : Fini le manuel utilisateur
 - 10:27 : Conclusion finie.
 - 11:38 : Pause de midi
-- 12:39 : Retour en classe.
+- 12:15 : Retour en classe.
+- 12:20 : Je commence le résumé TPI
 - 13:01 : Fini le résumé du TPI.
 - 13:10 : Je continue de prendre en compte les corrections sur la version intermédiaire de la documentation technique.
 - 14:15 : Je prends une petite pause.
 - 14:32 : Je reviens en classe. Continue la correction.
 - 15:24 : Je sauvegarde la version finale de mon projet avant d'ajouter des améliorations
 - 15:55 : J'ai ajouté une amélioration, je vais push
+- 16:10 : J'ai tout sauvegardé, je vais éteindre le PC
+
+Aujourd'hui j'ai bien complété la documentation technique. J'ai ajouté une conclusion, et je fais le résumé du TPI. J'ai aussi fini le manuel utilisateur et j'ai créé une nouvelle branche pour les possibles améliorations et y ai déjà ajouté une fonctionnalité.
+
+Demain je compte parler avec M. Garchery et ajouter des fonctionnalités pour améliorer le jeu.
 # Mardi 20 Mai 2025
+Aujourd'hui je compte avancer sur le code et ajouter de nouvelles fonctionnalités.
+
+- 8:10 : Je vais ajouter un système de monnaie dans le jeu.
+- 8:18 : J'ai ajouté un système de monnaie.
+- 8:45 : J'ai ajouté un menu lorsqu'on clic sur une tour
+- 8:58 : Ajouté un bouton dans le menu
+- 9:07 : Ajouté une amélioration
+- 9:20 : Je vais rendre l'amélioration plus agréable
+- 9:22 : Je change le fait que l'on puisse améliorer sans assez d'argent
 
 # Mercredi 21 Mai 2025
 
