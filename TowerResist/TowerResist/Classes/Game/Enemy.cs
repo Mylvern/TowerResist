@@ -14,7 +14,7 @@ namespace TowerResist.Classes.Game
 {
 	/// <summary>
 	/// File name: Enemy.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author:  <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// This class is an enemy that follows a path given until it reaches the base. It disappears on contact with the base or when its HP reaches 0
@@ -54,7 +54,7 @@ namespace TowerResist.Classes.Game
 		public float Speed { get => _speed; set => _speed = value; }
 		public Enemy(Vector2 position)
 		{
-			Texture = Globals.Content.Load<Texture2D>("enemy_1");
+			Texture = Globals.Content.Load<Texture2D>("base");
 			Position = position;
 			Size = new Point(ENEMY_SIZE, ENEMY_SIZE);
 

@@ -12,7 +12,7 @@ namespace TowerResist.Scenes
 {
     /// <summary>
     /// File name: Scene.cs <br/>
-    /// Author: Théo Neusser <br/>
+    /// Author:  <br/>
     /// Date: 2025-03-06 <br/>
     /// Description: <br/><br/>
     /// Abstract class, inherited by all the different scenes.

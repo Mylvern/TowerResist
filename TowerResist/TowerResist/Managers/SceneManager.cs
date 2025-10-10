@@ -5,7 +5,7 @@ namespace TowerResist.Managers
 {
     /// <summary>
     /// File name: SceneManager.cs <br/>
-    /// Author: Théo Neusser <br/>
+    /// Author:  <br/>
     /// Date: 2025-03-06 <br/>
     /// Description: <br/><br/>
     /// Called by GameManager.cs <br></br>

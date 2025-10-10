@@ -13,7 +13,7 @@ namespace TowerResist.Classes.Menu
 {
 	/// <summary>
 	/// File name: TowerMenu.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author:  <br/>
 	/// Date: 2025-05-07 <br/>
 	/// Description: <br/><br/>
 	/// This class contains all the components used for a menu to choose towers.

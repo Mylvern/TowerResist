@@ -5,7 +5,7 @@ namespace TowerResist.Classes.Menu
 {
     /// <summary>
     /// File name: Button.cs <br/>
-    /// Author: Théo Neusser <br/>
+    /// Author: <br/>
     /// Date: 2025-03-06 <br/>
     /// Description: <br/><br/>
     /// Used in certain scenes. <br/>

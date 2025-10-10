@@ -9,7 +9,7 @@ namespace TowerResist.Classes.Game.Map.Tiles
 {
 	/// <summary>
 	/// File name: Base.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author: <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// A sand tile with sea shells to represent the base, part of the path, which can also take damage.

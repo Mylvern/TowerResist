@@ -5,7 +5,7 @@ namespace TowerResist.Classes.Menu
 {
     /// <summary>
     /// File name: Label.cs <br/>
-    /// Author: Théo Neusser <br/>
+    /// Author:  <br/>
     /// Date: 2025-05-07 <br/>
     /// Version: 2 <br/>
     /// Description: <br/><br/>

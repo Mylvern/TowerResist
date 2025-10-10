@@ -12,7 +12,7 @@ namespace TowerResist.Scenes
 {
 	/// <summary>
 	/// File name: GameOverScene.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author:  <br/>
 	/// Date: 2025-05-08 <br/>
 	/// Description: <br/><br/>
 	/// Called by SceneManager.cs <br></br>

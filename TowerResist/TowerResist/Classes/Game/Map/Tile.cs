@@ -5,7 +5,7 @@ namespace TowerResist.Classes.Game.Map
 {
 	/// <summary>
 	/// File name: Tile.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author:  <br/>
 	/// Date: 2024-10-29 <br/>
 	/// Version: 2 <br/>
 	/// Description: <br/><br/>

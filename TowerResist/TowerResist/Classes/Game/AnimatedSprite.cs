@@ -7,7 +7,7 @@ namespace TowerResist.Classes.Game
 	/// <summary>
 	/// File name: AnimatedSprite.cs <br/>
 	/// Author: Théo Neusser <br/>
-	/// Date: 2025-05-08 <br/>
+	/// Date:  <br/>
 	/// Version: 2 <br/>
 	/// Description: <br/><br/>
 	/// Manages a range of sprite to draw an animated texture.<br/>

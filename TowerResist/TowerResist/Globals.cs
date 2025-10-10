@@ -9,7 +9,7 @@ namespace TowerResist
 {
 	/// <summary>
 	/// File name: Globals.cs <br/>
-	/// Author: Theo Neusser <br/>
+	/// Author: x <br/>
 	/// Date: 2024-09-17 <br/>
 	/// Description: <br/><br/>
 	/// Used everywhere in the program when top-level constants, methods and properties are needed

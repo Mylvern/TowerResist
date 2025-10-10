@@ -2,7 +2,7 @@
 {
     /// <summary>
     /// File name: GameManager.cs <br/>
-    /// Author: Théo Neusser <br/>
+    /// Author: <br/>
     /// Date: 2025-03-06 <br/>
     /// Description: <br/><br/>
     /// Called from Game1.cs <br></br>

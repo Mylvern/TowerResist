@@ -13,7 +13,7 @@ namespace TowerResist.Classes.Game
 {
 	/// <summary>
 	/// File name: Wave.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author: <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// This class spawns a number of enemy over a 5 second period. Each enemy's HP and Speed are increased based on the wave number

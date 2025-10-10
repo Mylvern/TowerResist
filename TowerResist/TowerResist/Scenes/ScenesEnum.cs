@@ -8,7 +8,7 @@ namespace TowerResist.Scenes
 {
     /// <summary>
     /// File name: ScenesEnum.cs <br/>
-    /// Author: Théo Neusser <br/>
+    /// Author: x<br/>
     /// Date: 2025-03-06 <br/>
     /// Description: <br/><br/>
     /// Contains the different scene names

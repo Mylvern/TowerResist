@@ -9,7 +9,7 @@ namespace TowerResist.Classes.Game.Map.Tiles
 {
 	/// <summary>
 	/// File name: Sand.cs <br/>
-	/// Author: Théo Neusser <br/>
+	/// Author: <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// A sand tile to represent the path
