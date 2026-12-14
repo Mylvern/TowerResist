@@ -10,7 +10,7 @@ namespace TowerResist.Classes.Game
 {
 	/// <summary>
 	/// File name: Tower.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser<br/>
 	/// Date: 2025-05-07 <br/>
 	/// Description: <br/><br/>
 	/// This class is an abstract class for other towers to inherit

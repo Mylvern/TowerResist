@@ -11,7 +11,7 @@ namespace TowerResist.Classes.Game
 {
 	/// <summary>
 	/// File name: Sniper.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-07 <br/>
 	/// Description: <br/><br/>
 	/// This class is a tower that aims at an enemy and shoots a projectile at a higher range

@@ -9,7 +9,7 @@ namespace TowerResist.Classes.Game.Map.Tiles
 {
 	/// <summary>
 	/// File name: Grass.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// A grass tile to represent the outside of the map, where you can place towers

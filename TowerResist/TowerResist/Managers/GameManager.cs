@@ -1,14 +1,14 @@
 ﻿namespace TowerResist.Managers
 {
-    /// <summary>
-    /// File name: GameManager.cs <br/>
-    /// Author: <br/>
-    /// Date: 2025-03-06 <br/>
-    /// Description: <br/><br/>
-    /// Called from Game1.cs <br></br>
-    /// Calls SceneManager
-    /// </summary>
-    public class GameManager
+	/// <summary>
+	/// File name: GameManager.cs <br/>
+	/// Author: Theo Neusser <br/>
+	/// Date: 2025-03-06 <br/>
+	/// Description: <br/><br/>
+	/// Called from Game1.cs <br></br>
+	/// Calls SceneManager
+	/// </summary>
+	public class GameManager
     {
         private readonly SceneManager _sceneManager;
 

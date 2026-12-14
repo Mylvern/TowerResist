@@ -6,7 +6,7 @@ namespace TowerResist.Classes.Game.Pathfinding
 {
 	/// <summary>
 	/// File name: DefaultBlockedProvider.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// Implements IBlockedProvider. <br/>

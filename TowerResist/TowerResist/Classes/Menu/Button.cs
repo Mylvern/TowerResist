@@ -3,15 +3,15 @@ using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 namespace TowerResist.Classes.Menu
 {
-    /// <summary>
-    /// File name: Button.cs <br/>
-    /// Author: <br/>
-    /// Date: 2025-03-06 <br/>
-    /// Description: <br/><br/>
-    /// Used in certain scenes. <br/>
-    /// Shows as a button when used, can be configured with a specific message
-    /// </summary>
-    public class Button
+	/// <summary>
+	/// File name: Button.cs <br/>
+	/// Author: Theo Neusser <br/>
+	/// Date: 2025-03-06 <br/>
+	/// Description: <br/><br/>
+	/// Used in certain scenes. <br/>
+	/// Shows as a button when used, can be configured with a specific message
+	/// </summary>
+	public class Button
     {
         private Texture2D _texture;
         private Rectangle _rectangle;

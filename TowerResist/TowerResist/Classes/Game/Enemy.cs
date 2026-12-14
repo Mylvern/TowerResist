@@ -14,7 +14,7 @@ namespace TowerResist.Classes.Game
 {
 	/// <summary>
 	/// File name: Enemy.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// This class is an enemy that follows a path given until it reaches the base. It disappears on contact with the base or when its HP reaches 0

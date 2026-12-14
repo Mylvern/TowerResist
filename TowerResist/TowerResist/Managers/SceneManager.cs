@@ -3,15 +3,15 @@ using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 namespace TowerResist.Managers
 {
-    /// <summary>
-    /// File name: SceneManager.cs <br/>
-    /// Author:  <br/>
-    /// Date: 2025-03-06 <br/>
-    /// Description: <br/><br/>
-    /// Called by GameManager.cs <br></br>
-    /// Manages the different scenes
-    /// </summary>
-    public class SceneManager
+	/// <summary>
+	/// File name: SceneManager.cs <br/>
+	/// Author: Theo Neusser <br/>
+	/// Date: 2025-03-06 <br/>
+	/// Description: <br/><br/>
+	/// Called by GameManager.cs <br></br>
+	/// Manages the different scenes
+	/// </summary>
+	public class SceneManager
     {
         public ScenesEnum ActiveScene { get; private set; }
         private readonly Dictionary<ScenesEnum, Scene> _scenes = new() { };

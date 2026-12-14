@@ -12,7 +12,7 @@ namespace TowerResist.Scenes
 {
 	/// <summary>
 	/// File name: GameOverScene.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-08 <br/>
 	/// Description: <br/><br/>
 	/// Called by SceneManager.cs <br></br>
@@ -46,7 +46,7 @@ namespace TowerResist.Scenes
 			_font = Globals.Content.Load<SpriteFont>("font");
 			_gameOverLabel = new Label("Game Over!", _titleFont);
 			_scoreLabel = new Label($"Score: {Globals.Score}", _font);
-			_durationLabel = new Label($"Game duration: {new TimeSpan(hours: 0, minutes: 0, seconds: (int)MathF.Floor(Globals.GameDuration)).ToString()}", _font);
+			_durationLabel = new Label($"Game duration: {new TimeSpan(hours: 0, minutes: 0, seconds: (int)MathF.Floor(Globals.GameDurationSeconds)).ToString()}", _font);
 			_buttonTexture = Globals.Content.Load<Texture2D>("button");
 
 			_size = new Point(_buttonTexture.Width * 3, _buttonTexture.Height * 2);

@@ -10,15 +10,15 @@ using System.Threading.Tasks;
 
 namespace TowerResist.Scenes
 {
-    /// <summary>
-    /// File name: Scene.cs <br/>
-    /// Author:  <br/>
-    /// Date: 2025-03-06 <br/>
-    /// Description: <br/><br/>
-    /// Abstract class, inherited by all the different scenes.
-    /// Contains all the necessary methods like Update, Draw, etc.
-    /// </summary>
-    public abstract class Scene
+	/// <summary>
+	/// File name: Scene.cs <br/>
+	/// Author: Theo Neusser <br/>
+	/// Date: 2025-03-06 <br/>
+	/// Description: <br/><br/>
+	/// Abstract class, inherited by all the different scenes.
+	/// Contains all the necessary methods like Update, Draw, etc.
+	/// </summary>
+	public abstract class Scene
     {
 		private bool _needsToSwitch;
 		private bool _isQuitting;

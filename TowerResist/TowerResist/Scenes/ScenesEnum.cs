@@ -6,14 +6,14 @@ using System.Threading.Tasks;
 
 namespace TowerResist.Scenes
 {
-    /// <summary>
-    /// File name: ScenesEnum.cs <br/>
-    /// Author: x<br/>
-    /// Date: 2025-03-06 <br/>
-    /// Description: <br/><br/>
-    /// Contains the different scene names
-    /// </summary>
-    public enum ScenesEnum
+	/// <summary>
+	/// File name: ScenesEnum.cs <br/>
+	/// Author: Theo Neusser<br/>
+	/// Date: 2025-03-06 <br/>
+	/// Description: <br/><br/>
+	/// Contains the different scene names
+	/// </summary>
+	public enum ScenesEnum
     {
         MenuScene,
         GameScene,

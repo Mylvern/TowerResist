@@ -9,7 +9,7 @@ namespace TowerResist.Classes.Game
 {
 	/// <summary>
 	/// File name: TeslaCoil.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-07 <br/>
 	/// Description: <br/><br/>
 	/// This class is a tower that shoots projectiles in a circle when detecting an enemy

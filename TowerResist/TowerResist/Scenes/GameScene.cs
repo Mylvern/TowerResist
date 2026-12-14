@@ -24,7 +24,7 @@ namespace TowerResist.Scenes
 {
 	/// <summary>
 	/// File name: GameScene.cs <br/>
-	/// Author:  <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2025-05-06 <br/>
 	/// Description: <br/><br/>
 	/// Called by SceneManager.cs <br></br>
@@ -187,7 +187,7 @@ namespace TowerResist.Scenes
 				NeedsToSwitch = true;
 				SceneToSwitch = ScenesEnum.GameOverScene;
 				Globals.Score = ExperienceManager.TotalScore;
-				Globals.GameDuration = _gameDuration;
+				Globals.GameDurationSeconds = _gameDuration;
 				return;
 			}
 			if (Keyboard.GetState().IsKeyDown(Keys.Escape))

@@ -3,16 +3,16 @@ using Microsoft.Xna.Framework.Graphics;
 
 namespace TowerResist.Classes.Menu
 {
-    /// <summary>
-    /// File name: Label.cs <br/>
-    /// Author:  <br/>
-    /// Date: 2025-05-07 <br/>
-    /// Version: 2 <br/>
-    /// Description: <br/><br/>
-    /// Used in certain scenes. <br/>
-    /// Shows as a Label when used, can be configured with a specific message
-    /// </summary>
-    public class Label
+	/// <summary>
+	/// File name: Label.cs <br/>
+	/// Author: Theo Neusser <br/>
+	/// Date: 2025-05-07 <br/>
+	/// Version: 2 <br/>
+	/// Description: <br/><br/>
+	/// Used in certain scenes. <br/>
+	/// Shows as a Label when used, can be configured with a specific message
+	/// </summary>
+	public class Label
     {
         private string _text;
         private SpriteFont _font;

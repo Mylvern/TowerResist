@@ -9,7 +9,7 @@ namespace TowerResist
 {
 	/// <summary>
 	/// File name: Globals.cs <br/>
-	/// Author: x <br/>
+	/// Author: Theo Neusser <br/>
 	/// Date: 2024-09-17 <br/>
 	/// Description: <br/><br/>
 	/// Used everywhere in the program when top-level constants, methods and properties are needed
@@ -26,10 +26,7 @@ namespace TowerResist
 		public const int TILE_SIZE = 48;
 
 		public static int Score { get; set; } = 0;
-		/// <summary>
-		/// Game duration in seconds
-		/// </summary>
-		public static float GameDuration { get; set; } = 0;
+		public static float GameDurationSeconds { get; set; } = 0;
 
 		public static TileMap Map { get; set; } = null;
 		public static ContentManager Content { get; set; }
